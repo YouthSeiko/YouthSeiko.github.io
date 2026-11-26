@@ -17,7 +17,7 @@ Conserver ces URL stables et accessibles à Googlebot/Googlebot-Image dans
 Google, peut demander plusieurs jours à plusieurs semaines et ne garantit pas
 l’affichage. Référence : https://developers.google.com/search/docs/appearance/favicon-in-search
 
-Le titre public du visual novel est désormais **Les EX de l’haut delà**, conformément
+Le titre public du visual novel est désormais **Les EX de l’au-delà**, conformément
 à l’annonce de YU du 12 novembre 2026. Ne pas révéler ses retournements narratifs.
 La démo ACTE 1 est disponible sur Microsoft Store (`9NKH7Z996H68`) ; trailer officiel
 `mtY2pzi8atQ`. Annonce `#news-acte1-release`, lecteur YouTube sans cookies chargé

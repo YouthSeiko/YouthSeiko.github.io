@@ -10,11 +10,11 @@ Une réponse IndexNow 200 signifie réception ; 202 signifie réception et valid
 
 Textes de partage utilisables par le studio, sans envoi automatique :
 
-FR — La démo ACTE 1 de Les EX de l’haut delà est disponible gratuitement sur PC Windows. Quatre héroïnes, des choix et une vie scolaire qui réserve quelques surprises. Découvrez les trailers et la démo : https://youthseiko.github.io/fr/jeux/les-ex-de-lhaut-dela/
+FR — La démo ACTE 1 de Les EX de l’au-delà est disponible gratuitement sur PC Windows. Quatre héroïnes, des choix et une vie scolaire qui réserve quelques surprises. Découvrez les trailers et la démo : https://youthseiko.github.io/fr/jeux/les-ex-de-lhaut-dela/
 
-EN — The free ACT 1 demo of Les EX de l’haut delà is available for Windows PC. Four heroines, choices to make, and a school life with a few surprises. Trailers and demo: https://youthseiko.github.io/en/jeux/les-ex-de-lhaut-dela/
+EN — The free ACT 1 demo of Les EX de l’au-delà is available for Windows PC. Four heroines, choices to make, and a school life with a few surprises. Trailers and demo: https://youthseiko.github.io/en/jeux/les-ex-de-lhaut-dela/
 
-JA — 「Les EX de l’haut delà」のACTE 1体験版をWindows PC向けに無料配信中。4人のヒロイン、あなたの選択、そして少し意外な学園生活。トレーラーと体験版：https://youthseiko.github.io/ja/jeux/les-ex-de-lhaut-dela/
+JA — 「Les EX de l’au-delà」のACTE 1体験版をWindows PC向けに無料配信中。4人のヒロイン、あなたの選択、そして少し意外な学園生活。トレーラーと体験版：https://youthseiko.github.io/ja/jeux/les-ex-de-lhaut-dela/
 
 Presse : https://youthseiko.github.io/fr/presse/ ; dossier téléchargeable avec cinq captures de développement explicitement identifiées. Pas de contact de presse envoyé, de publication sociale, d’achat ou de compte de plateforme créé dans ces actions.
 

@@ -1,4 +1,4 @@
-# Les EX de l’haut delà — médias de la fiche
+# Les EX de l’au-delà — médias de la fiche
 
 Préparation du 14 novembre 2026, non publiée. Sources fournies/autorisées par YU.
 
