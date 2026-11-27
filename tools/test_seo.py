@@ -2,7 +2,7 @@
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit,unquote
-import json,unittest,xml.etree.ElementTree as ET,zipfile
+import json,unittest,xml.etree.ElementTree as ET,zipfile,re,subprocess
 ROOT=Path(__file__).resolve().parents[1]
 BASE='https://youthseiko.github.io'
 class Page(HTMLParser):
@@ -45,17 +45,33 @@ class SeoTests(unittest.TestCase):
      self.assertTrue(target.exists(),f'{file}: {attr}={value}')
  def test_structured_data_is_accurate_without_invented_ratings(self):
   for lang in ['fr','en','ja']:
-   p=Page(ROOT/lang/'jeux/les-ex-de-lhaut-dela/index.html');game=next(g for g in p.schemas if g['@type']=='VideoGame')
+   p=Page(ROOT/lang/'jeux/les-ex-de-lau-dela/index.html');game=next(g for g in p.schemas if g['@type']=='VideoGame')
    self.assertFalse(any('modal-body' in a.get('class','').split() for _,a in p.tags));self.assertEqual(sum('data-ex-lightbox' in a for t,a in p.tags),5);self.assertEqual(game['offers']['price'],'0');self.assertEqual(game['gamePlatform'],'PC');self.assertNotIn('aggregateRating',game)
    for slug in ['project-babylone','project-century']:
     page=Page(ROOT/lang/'jeux'/slug/'index.html');game=next(g for g in page.schemas if g['@type']=='VideoGame');self.assertNotIn('offers',game);self.assertNotIn('operatingSystem',game)
+ def test_legacy_game_urls_redirect_without_losing_query_or_fragment(self):
+  for lang in ['fr','en','ja']:
+   old=f'/{lang}/jeux/les-ex-de-lhaut-dela/'
+   new=f'/{lang}/jeux/les-ex-de-lau-dela/'
+   self.assertNotIn(BASE+old,self.urls);self.assertIn(BASE+new,self.urls)
+   file=ROOT/old.strip('/')/'index.html';page=Page(file)
+   self.assertIn(('link',{'rel':'canonical','href':BASE+new}),page.tags)
+   self.assertIn(('meta',{'http-equiv':'refresh','content':'0;url='+new}),page.tags)
+   self.assertTrue(any(t=='a' and a.get('href')==new for t,a in page.tags))
+   script=re.search(r'<script>(.*?)</script>',file.read_text(encoding='utf8'),re.S).group(1)
+   harness="const vm=require('node:vm');let target;vm.runInNewContext("+json.dumps(script)+",{window:{location:{search:'?utm_source=old-link',hash:'#trailers',replace(value){target=value}}}});process.stdout.write(target);"
+   result=subprocess.check_output(['node','-e',harness],text=True)
+   self.assertEqual(result,new+'?utm_source=old-link#trailers')
+  for url in self.urls:
+   text=(ROOT/urlsplit(url).path.strip('/')/'index.html').read_text(encoding='utf8')
+   self.assertNotIn('les-ex-de-lhaut-dela',text)
  def test_press_kit_has_public_assets_and_three_fact_sheets_only(self):
   with zipfile.ZipFile(ROOT/'assets/press/youthseiko-press-kit.zip') as z:
    self.assertEqual(len(z.namelist()),14);self.assertTrue({'facts-fr.txt','facts-en.txt','facts-ja.txt'}<=set(z.namelist()));self.assertTrue(all('/' not in n for n in z.namelist()))
  def test_itch_demo_and_store_are_available_in_three_languages(self):
   itch='https://youthseiko.itch.io/les-ex-de-lhaut-del-fr-demo-acte1'
   for lang,label in [('fr','Télécharger sur itch.io'),('en','Download on itch.io'),('ja','itch.ioでダウンロード')]:
-   for route in ['', 'actualites/demo-itch-io', 'jeux/les-ex-de-lhaut-dela']:
+   for route in ['', 'actualites/demo-itch-io', 'jeux/les-ex-de-lau-dela']:
     file=ROOT/lang/route/'index.html';page=Page(file)
     links=[a.get('href','') for tag,a in page.tags if tag=='a']
     self.assertIn(itch,links)

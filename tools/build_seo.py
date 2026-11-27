@@ -78,7 +78,7 @@ def metadata(title,desc,lang,route,graph,kind='website',image='/assets/img/og-im
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet"><link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/css/style.css?v=20261028-3"><link rel="stylesheet" href="/assets/css/i18n.css?v=20261114-1"><link rel="stylesheet" href="/assets/css/acte1-release.css?v=20261112-1"><link rel="stylesheet" href="/assets/css/yuki-launch.css?v=20261029-1"><link rel="stylesheet" href="/assets/css/seo.css?v=20261114-2">
 <script type="application/ld+json">{json.dumps(schema,ensure_ascii=False).replace('<', chr(92)+'u003c')}</script>'''
 SOURCE=Tree((ROOT/'index.html').read_text(encoding='utf-8')).root
-GAMES=[('mirai','project-mirai','PROJECT MIRAI'),('heart','les-ex-de-lhaut-dela','Les EX de l’au-delà'),('babylone','project-babylone','PROJECT BABYLONE'),('century','project-century','PROJECT CENTURY')]
+GAMES=[('mirai','project-mirai','PROJECT MIRAI'),('heart','les-ex-de-lau-dela','Les EX de l’au-delà'),('babylone','project-babylone','PROJECT BABYLONE'),('century','project-century','PROJECT CENTURY')]
 NOTES=[('bienvenue','un-masque-plusieurs-univers'),('mirai','mirai-le-confort-en-portrait'),('heart','quatre-rencontres-beaucoup-de-repartie')]
 NEWS=[('itch-demo','demo-itch-io'),('acte1-release','demo-acte-1-microsoft-store'),('yuki-halloween','yuki-desktop-halloween'),('yuki-life','yuki-3d-et-desktop'),('mirai-android','mirai-premiers-tests-android')]
 ROUTES=['']+['jeux/'+x[1] for x in GAMES]+['carnet']+['carnet/'+x[1] for x in NOTES]+['actualites']+['actualites/'+x[1] for x in NEWS]+['presse','pages']
@@ -106,7 +106,7 @@ for prefix,items in [('carnet',NOTES),('actualites',NEWS)]:
 def title_for(route,lang):
  if route in PUBLIC:
   h=next(n for n in PUBLIC[route].walk() if n.tag=='h1');name=norm(localized(h,lang).text())
-  if route=='jeux/les-ex-de-lhaut-dela':name+=' — '+{'fr':'Visual novel romance · Démo gratuite PC Windows','en':'Romance visual novel · Free Windows PC demo','ja':'恋愛ビジュアルノベル · Windows PC無料体験版'}[lang]
+  if route=='jeux/les-ex-de-lau-dela':name+=' — '+{'fr':'Visual novel romance · Démo gratuite PC Windows','en':'Romance visual novel · Free Windows PC demo','ja':'恋愛ビジュアルノベル · Windows PC無料体験版'}[lang]
   elif route=='jeux/project-mirai':name+=' — '+{'fr':'Shooter arcade · Prototype Android','en':'Arcade shooter · Android prototype','ja':'アーケードシューティング · Androidプロトタイプ'}[lang]
   if route in ('jeux/project-babylone','jeux/project-century'):
    tags=[norm(n.text()) for n in localized(PUBLIC[route],lang).walk() if n.tag=='li']
@@ -150,7 +150,7 @@ def page(route,lang):
   h=norm(next(n for n in body.walk() if n.tag=='h1').text())
   if route.startswith('jeux/'):
    schema={'@type':'VideoGame','@id':url+'#game','name':h,'url':url,'description':desc,'inLanguage':lang,'publisher':{'@id':BASE+'/#organization'},'genre':[norm(n.text()) for n in body.walk() if n.tag=='li']}
-   if route.endswith('les-ex-de-lhaut-dela'):schema.update(operatingSystem='Windows',gamePlatform='PC',offers={'@type':'Offer','price':'0','priceCurrency':'EUR','url':'https://apps.microsoft.com/detail/9NKH7Z996H68'},sameAs=['https://apps.microsoft.com/detail/9NKH7Z996H68'])
+   if route.endswith('les-ex-de-lau-dela'):schema.update(operatingSystem='Windows',gamePlatform='PC',offers={'@type':'Offer','price':'0','priceCurrency':'EUR','url':'https://apps.microsoft.com/detail/9NKH7Z996H68'},sameAs=['https://apps.microsoft.com/detail/9NKH7Z996H68'])
    if route.endswith('project-mirai'):schema.update(operatingSystem='Android',creativeWorkStatus='In development')
    if route.endswith(('project-babylone','project-century')):schema['creativeWorkStatus']='In development'
    graph.append(schema)
@@ -199,12 +199,19 @@ def homepage(lang):
   if 'data-seo-key' in n.attrs:n.attrs['href']=link(n.attrs['data-seo-key'],lang)
  return '<!DOCTYPE html>\n'+doc.html()
 
+def legacy_game_redirect(lang):
+ target=link('jeux/les-ex-de-lau-dela',lang)
+ message={'fr':'La page du jeu a changé d’adresse. Continuer vers Les EX de l’au-delà.', 'en':'The game page has moved. Continue to Les EX de l’au-delà.', 'ja':'ゲームページのアドレスが変更されました。Les EX de l’au-delàへ進む。'}[lang]
+ return f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Les EX de l’au-delà | Youthseiko</title><link rel="canonical" href="{BASE+target}"><script>window.location.replace({json.dumps(target)} + window.location.search + window.location.hash);</script><meta http-equiv="refresh" content="0;url={target}"></head><body><p><a href="{target}">{escape(message)}</a></p></body></html>'''
+
+
 def build():
  out={}
  for lang in LANGS:
   for route in ROUTES:out[link(route,lang).strip('/')+'/index.html']=(homepage(lang) if not route else page(route,lang)).encode('utf-8')
+ for lang in LANGS:out[link('jeux/les-ex-de-lhaut-dela',lang).strip('/')+'/index.html']=legacy_game_redirect(lang).encode('utf-8')
  urls=[BASE+link(r,l) for l in LANGS for r in ROUTES]
- out['sitemap.xml']=('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc><lastmod>2026-11-26</lastmod></url>\n' for u in urls)+'</urlset>\n').encode()
+ out['sitemap.xml']=('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc><lastmod>2026-11-27</lastmod></url>\n' for u in urls)+'</urlset>\n').encode()
  kit=io.BytesIO()
  with zipfile.ZipFile(kit,'w',zipfile.ZIP_DEFLATED) as archive:
   selected=['assets/img/studio-mark.svg','assets/img/studio-mark.png','assets/img/og-image.png','assets/img/project-mirai-1200.webp','assets/img/project-heart-1200.webp','assets/img/acte1-trailer.jpg','assets/media/les-ex/screens/heroines.png','assets/media/les-ex/screens/hana.png','assets/media/les-ex/screens/rei.png','assets/media/les-ex/screens/boutique.png','assets/media/les-ex/screens/mystere.png']
