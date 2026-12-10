@@ -56,6 +56,7 @@ class SeoTests(unittest.TestCase):
    self.assertNotIn(BASE+old,self.urls);self.assertIn(BASE+new,self.urls)
    file=ROOT/old.strip('/')/'index.html';page=Page(file)
    self.assertIn(('link',{'rel':'canonical','href':BASE+new}),page.tags)
+   self.assertIn(('meta',{'name':'robots','content':'noindex, follow'}),page.tags)
    self.assertIn(('meta',{'http-equiv':'refresh','content':'0;url='+new}),page.tags)
    self.assertTrue(any(t=='a' and a.get('href')==new for t,a in page.tags))
    script=re.search(r'<script>(.*?)</script>',file.read_text(encoding='utf8'),re.S).group(1)

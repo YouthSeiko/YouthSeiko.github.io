@@ -5,9 +5,11 @@ from pathlib import Path
 from html.parser import HTMLParser
 from html import escape
 from copy import deepcopy
+from datetime import date
 import argparse,json,re,io,zipfile
 ROOT=Path(__file__).resolve().parents[1]
 BASE='https://youthseiko.github.io'
+LASTMOD=date.today().isoformat()
 LANGS=('fr','en','ja')
 VOID=set('area base br col embed hr img input link meta param source track wbr'.split())
 CAT={re.sub(r'\s+',' ',r[0]).strip():r for r in json.loads((ROOT/'assets/i18n/catalogue.json').read_text(encoding='utf-8'))}
@@ -202,7 +204,7 @@ def homepage(lang):
 def legacy_game_redirect(lang):
  target=link('jeux/les-ex-de-lau-dela',lang)
  message={'fr':'La page du jeu a changé d’adresse. Continuer vers Les EX de l’au-delà.', 'en':'The game page has moved. Continue to Les EX de l’au-delà.', 'ja':'ゲームページのアドレスが変更されました。Les EX de l’au-delàへ進む。'}[lang]
- return f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Les EX de l’au-delà | Youthseiko</title><link rel="canonical" href="{BASE+target}"><script>window.location.replace({json.dumps(target)} + window.location.search + window.location.hash);</script><meta http-equiv="refresh" content="0;url={target}"></head><body><p><a href="{target}">{escape(message)}</a></p></body></html>'''
+ return f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Les EX de l’au-delà | Youthseiko</title><link rel="canonical" href="{BASE+target}"><meta name="robots" content="noindex, follow"><script>window.location.replace({json.dumps(target)} + window.location.search + window.location.hash);</script><meta http-equiv="refresh" content="0;url={target}"></head><body><p><a href="{target}">{escape(message)}</a></p></body></html>'''
 
 
 def build():
@@ -211,7 +213,7 @@ def build():
   for route in ROUTES:out[link(route,lang).strip('/')+'/index.html']=(homepage(lang) if not route else page(route,lang)).encode('utf-8')
  for lang in LANGS:out[link('jeux/les-ex-de-lhaut-dela',lang).strip('/')+'/index.html']=legacy_game_redirect(lang).encode('utf-8')
  urls=[BASE+link(r,l) for l in LANGS for r in ROUTES]
- out['sitemap.xml']=('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc><lastmod>2026-11-27</lastmod></url>\n' for u in urls)+'</urlset>\n').encode()
+ out['sitemap.xml']=('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc><lastmod>{LASTMOD}</lastmod></url>\n' for u in urls)+'</urlset>\n').encode()
  kit=io.BytesIO()
  with zipfile.ZipFile(kit,'w',zipfile.ZIP_DEFLATED) as archive:
   selected=['assets/img/studio-mark.svg','assets/img/studio-mark.png','assets/img/og-image.png','assets/img/project-mirai-1200.webp','assets/img/project-heart-1200.webp','assets/img/acte1-trailer.jpg','assets/media/les-ex/screens/heroines.png','assets/media/les-ex/screens/hana.png','assets/media/les-ex/screens/rei.png','assets/media/les-ex/screens/boutique.png','assets/media/les-ex/screens/mystere.png']
