@@ -2059,5 +2059,149 @@ window.YOUTHSEIKO_I18N = {
   "Gratuite, avec don facultatif sur itch.io · Textes en français, anglais et japonais · Également sur Microsoft Store": [
     "Free, with optional donations on itch.io · French, English and Japanese text · Also on Microsoft Store",
     "itch.ioでは無料・任意の寄付に対応 · フランス語・英語・日本語のテキスト · Microsoft Storeでも配信中"
+  ],
+  "10 décembre 2026": [
+    "10 December 2026",
+    "2026年12月10日"
+  ],
+  "Caméra": [
+    "Camera",
+    "カメラ"
+  ],
+  "Caméra locale ou Trust Mode sans caméra, quatre chapitres déjà parcourables. Aucune date de sortie annoncée.": [
+    "Local camera or Trust Mode without a camera, four chapters already playable. No release date announced.",
+    "ローカルカメラ、またはカメラなしのTrust Mode。4章までプレイ可能。発売日は未定です。"
+  ],
+  "Cinq univers pour la première salve de jeux du studio.": [
+    "Five worlds for the studio's first wave of games.",
+    "スタジオ最初のラインナップを彩る5つの世界。"
+  ],
+  "DON'T BLINK, DARLING": [
+    "DON'T BLINK, DARLING",
+    "DON'T BLINK, DARLING"
+  ],
+  "DON'T BLINK, DARLING rejoint la Wave 1.": [
+    "DON'T BLINK, DARLING joins Wave 1.",
+    "『DON'T BLINK, DARLING』がW1に参加。"
+  ],
+  "Duel au regard": [
+    "Staring duel",
+    "にらめっこ対決"
+  ],
+  "Découvrir W1, la première salve de cinq jeux, 2026 à 2027": [
+    "Discover W1, the first wave of five games, 2026 to 2027",
+    "W1、5作品からなる最初のラインナップ（2026〜2027）を見る"
+  ],
+  "Garde les yeux ouverts et soutiens son regard. La webcam détecte localement les clignements et les détournements ; aucune image n'est enregistrée ni envoyée. Sans caméra, le Trust Mode permet de jouer avec la touche « J'ai perdu ».": [
+    "Keep your eyes open and hold her gaze. The webcam detects blinks and glances locally; no image is recorded or sent. Without a camera, Trust Mode lets you play with the “I lost” key.",
+    "目を開けて、彼女の視線を受け止めよう。ウェブカメラはまばたきや視線の逸れをローカルで検出し、画像は保存も送信もされません。カメラがない場合は、Trust Modeで「負けた」キーを使って遊べます。"
+  ],
+  "Garde-moi à l'œil. ♡": [
+    "Keep an eye on me. ♡",
+    "私から目を離さないで。♡"
+  ],
+  "Horreur psychologique": [
+    "Psychological horror",
+    "サイコホラー"
+  ],
+  "Le prototype 0.13.2 contient quatre chapitres et douze manches, avec des entractes illustrés et des choix. La version complète visera sept manches, six entractes et deux fins. Aucune date de sortie annoncée.": [
+    "Prototype 0.13.2 includes four chapters and twelve rounds, with illustrated interludes and choices. The full version will aim for seven rounds, six interludes and two endings. No release date announced.",
+    "プロトタイプ0.13.2には4章・12ラウンド、イラスト付きの幕間と選択肢が収録されています。完全版では7ラウンド、6つの幕間、2つのエンディングを目指します。発売日は未定です。"
+  ],
+  "Le studio ouvre une cinquième porte : DON'T BLINK, DARLING, un duel de regard entre romance et horreur psychologique, porté par Mimi. Le prototype 0.13.2 est jouable sur PC Windows.": [
+    "The studio opens a fifth door: DON'T BLINK, DARLING, a staring duel between romance and psychological horror, led by Mimi. Prototype 0.13.2 is playable on Windows PC.",
+    "スタジオに5つ目の扉が加わります。ロマンスとサイコホラーが交差する、ミミが主役のにらめっこ対決『DON'T BLINK, DARLING』。プロトタイプ0.13.2はWindows PCでプレイできます。"
+  ],
+  "Les cinq jeux de la première salve W1": [
+    "The five games of the first wave W1",
+    "W1の5作品"
+  ],
+  "Menu de DON'T BLINK, DARLING avec Mimi": [
+    "DON'T BLINK, DARLING menu with Mimi",
+    "ミミが表示された『DON'T BLINK, DARLING』のメニュー"
+  ],
+  "Mimi en kimono rose devant la fenêtre": [
+    "Mimi in a pink kimono by the window",
+    "窓辺でピンクの着物を着たミミ"
+  ],
+  "Mimi et l'interface du duel au regard": [
+    "Mimi and the staring-duel HUD",
+    "ミミとにらめっこ対決のHUD"
+  ],
+  "Mimi ne veut pas gagner. Elle veut être la dernière chose que tu regardes.": [
+    "Mimi doesn't want to win. She wants to be the last thing you see.",
+    "ミミは勝ちたいのではない。あなたが最後に見るものになりたいのだ。"
+  ],
+  "Mimi, femme-chat rose, fixe le joueur pendant un duel au regard": [
+    "Mimi, a pink catgirl, stares at the player during a staring duel",
+    "ピンクの猫娘ミミが、にらめっこ対決でプレイヤーを見つめる"
+  ],
+  "PC Windows": [
+    "PC Windows",
+    "PC Windows"
+  ],
+  "Première salve · 5 jeux": [
+    "First wave · 5 games",
+    "最初のラインナップ · 5作品"
+  ],
+  "Project MIRAI, Les EX de l’au-delà, Project BABYLONE, Project CENTURY et DON'T BLINK, DARLING sont des projets en développement. Les visuels, fonctionnalités et informations présentés sont susceptibles d'évoluer.": [
+    "Project MIRAI, Les EX de l’au-delà, Project BABYLONE, Project CENTURY and DON'T BLINK, DARLING are projects in development. The visuals, features and information shown are subject to change.",
+    "Project MIRAI、Les EX de l’au-delà、Project BABYLONE、Project CENTURY、DON'T BLINK, DARLINGは開発中のプロジェクトです。掲載されているビジュアル、機能、情報は変更される場合があります。"
+  ],
+  "Prototype 0.13.2": [
+    "Prototype 0.13.2",
+    "プロトタイプ0.13.2"
+  ],
+  "Prototype 0.13.2 · PC Windows": [
+    "Prototype 0.13.2 · PC Windows",
+    "プロトタイプ0.13.2 · PC Windows"
+  ],
+  "Prototype jouable": [
+    "Playable prototype",
+    "プレイアブルプロトタイプ"
+  ],
+  "Rencontrer Mimi": [
+    "Meet Mimi",
+    "ミミに会う"
+  ],
+  "Un duel de regard contre une femme-chat adorable qui bascule dans l'horreur psychologique. Mimi ne veut pas gagner : elle veut être la dernière chose que tu regardes.": [
+    "A staring duel with an adorable catgirl that slides into psychological horror. Mimi doesn't want to win: she wants to be the last thing you see.",
+    "可愛い猫娘とのにらめっこが、サイコホラーへと姿を変える。ミミは勝ちたいのではない。あなたが最後に見るものになりたいのだ。"
+  ],
+  "Un petit duel. Toute ton attention.": [
+    "A little duel. All your attention.",
+    "小さな決闘。あなたの注意のすべてを。"
+  ],
+  "Une démo disponible · Deux prototypes en développement": [
+    "One demo available · Two prototypes in development",
+    "体験版1本 · 開発中のプロトタイプ2本"
+  ],
+  "Une femme-chat taquine, joueuse, mauvaise perdante. Ses oreilles et sa queue trahissent ce que sa voix cache. Plus le duel avance, plus son attention devient possessive.": [
+    "A playful, teasing catgirl and a sore loser. Her ears and tail betray what her voice hides. The longer the duel lasts, the more possessive her attention becomes.",
+    "遊び好きでからかい上手、負けず嫌いな猫娘。耳としっぽは、声が隠しているものを裏切る。決闘が長引くほど、彼女の注意は執着へと変わっていく。"
+  ],
+  "Youthseiko, studio indépendant de jeux vidéo. Découvrez MIRAI, Les EX de l’au-delà, BABYLONE, CENTURY et DON'T BLINK, DARLING.": [
+    "Youthseiko, independent game studio. Discover MIRAI, Les EX de l’au-delà, BABYLONE, CENTURY and DON'T BLINK, DARLING.",
+    "Youthseikoはインディーゲームスタジオです。MIRAI、Les EX de l’au-delà、BABYLONE、CENTURY、DON'T BLINK, DARLINGをご紹介します。"
+  ],
+  "· DON'T BLINK, DARLING": [
+    "· DON'T BLINK, DARLING",
+    "・DON'T BLINK, DARLING"
+  ],
+  "🐾 Mimi, adorable et inquiétante": [
+    "🐾 Mimi, adorable and unsettling",
+    "🐾 可愛くて不穏なミミ"
+  ],
+  "👁 Le duel se joue à la caméra": [
+    "👁 The duel is played with the camera",
+    "👁 対決はカメラで行われる"
+  ],
+  "💔 Une histoire d'attention": [
+    "💔 A story about attention",
+    "💔 注意をめぐる物語"
+  ],
+  "Thriller": [
+    "Thriller",
+    "スリラー"
   ]
 };
