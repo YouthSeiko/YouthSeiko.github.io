@@ -216,6 +216,7 @@ def build():
  sitemap_bytes=('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc><lastmod>{LASTMOD}</lastmod></url>\n' for u in urls)+'</urlset>\n').encode()
  out['sitemap.xml']=sitemap_bytes
  out['sitemap-2026.xml']=sitemap_bytes
+ out['sitemap.txt']=('\n'.join(urls)+'\n').encode()
  kit=io.BytesIO()
  with zipfile.ZipFile(kit,'w',zipfile.ZIP_DEFLATED) as archive:
   selected=['assets/img/studio-mark.svg','assets/img/studio-mark.png','assets/img/og-image.png','assets/img/project-mirai-1200.webp','assets/img/project-heart-1200.webp','assets/img/acte1-trailer.jpg','assets/media/les-ex/screens/heroines.png','assets/media/les-ex/screens/hana.png','assets/media/les-ex/screens/rei.png','assets/media/les-ex/screens/boutique.png','assets/media/les-ex/screens/mystere.png']

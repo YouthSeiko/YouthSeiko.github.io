@@ -3,3 +3,4 @@ Allow: /
 
 Sitemap: https://youthseiko.github.io/sitemap.xml
 Sitemap: https://youthseiko.github.io/sitemap-2026.xml
+Sitemap: https://youthseiko.github.io/sitemap.txt
