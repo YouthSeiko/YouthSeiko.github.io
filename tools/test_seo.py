@@ -22,7 +22,7 @@ class SeoTests(unittest.TestCase):
  def setUpClass(cls):
   cls.urls=[e.text for e in ET.parse(ROOT/'sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
  def test_unique_pages_have_matching_canonical_and_reciprocal_languages(self):
-  self.assertEqual(len(self.urls),51);titles=set()
+  self.assertEqual(len(self.urls),57);titles=set()
   for url in self.urls:
    route=urlsplit(url).path;p=Page(ROOT/route.lstrip('/')/'index.html');lang=route.split('/')[1]
    self.assertEqual(p.h1,1,url)
@@ -47,7 +47,7 @@ class SeoTests(unittest.TestCase):
   for lang in ['fr','en','ja']:
    p=Page(ROOT/lang/'jeux/les-ex-de-lau-dela/index.html');game=next(g for g in p.schemas if g['@type']=='VideoGame')
    self.assertFalse(any('modal-body' in a.get('class','').split() for _,a in p.tags));self.assertEqual(sum('data-ex-lightbox' in a for t,a in p.tags),5);self.assertEqual(game['offers']['price'],'0');self.assertEqual(game['gamePlatform'],'PC');self.assertNotIn('aggregateRating',game)
-   for slug in ['project-babylone','project-century']:
+   for slug in ['project-babylone','project-century','dont-blink-darling']:
     page=Page(ROOT/lang/'jeux'/slug/'index.html');game=next(g for g in page.schemas if g['@type']=='VideoGame');self.assertNotIn('offers',game);self.assertNotIn('operatingSystem',game)
  def test_legacy_game_urls_redirect_without_losing_query_or_fragment(self):
   for lang in ['fr','en','ja']:
@@ -56,6 +56,7 @@ class SeoTests(unittest.TestCase):
    self.assertNotIn(BASE+old,self.urls);self.assertIn(BASE+new,self.urls)
    file=ROOT/old.strip('/')/'index.html';page=Page(file)
    self.assertIn(('link',{'rel':'canonical','href':BASE+new}),page.tags)
+   self.assertIn(('meta',{'name':'robots','content':'noindex, follow'}),page.tags)
    self.assertIn(('meta',{'http-equiv':'refresh','content':'0;url='+new}),page.tags)
    self.assertTrue(any(t=='a' and a.get('href')==new for t,a in page.tags))
    script=re.search(r'<script>(.*?)</script>',file.read_text(encoding='utf8'),re.S).group(1)

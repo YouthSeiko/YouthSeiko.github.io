@@ -79,10 +79,11 @@ japonophone externe. Les scripts et crédits restent sous leur nom d’origine.
   portrait, entretien filmé ou lecteur factice n’a été créé.
 
 - `index.html` : projets, fiches détaillées, actualités et informations publiques.
-  Le repère **W1 — Wave 1 · Première salve · 2026–2027** au-dessus des quatre
-  cartes identifie la première vague du studio : MIRAI, HEART, BABYLONE et CENTURY.
-  Sur l’accueil, sa version compacte **W1 · Première salve · 4 jeux · 2026–2027**
-  regroupe les raccourcis de ces quatre univers et mène à la section Projets.
+  Le repère **W1 — Wave 1 · Première salve · 2026–2027** au-dessus des cinq
+  cartes identifie la première vague du studio : MIRAI, HEART, BABYLONE, CENTURY
+  et DON'T BLINK, DARLING. Sur l’accueil, sa version compacte
+  **W1 · Première salve · 5 jeux · 2026–2027** regroupe les raccourcis de ces cinq
+  univers et mène à la section Projets.
   La période désigne cette vague de projets ; les états des fiches et l’absence
   de dates de sortie annoncées sont conservés.
 - `assets/css/style.css` : identité pastel, cartes et adaptation mobile.
@@ -146,8 +147,10 @@ japonophone externe. Les scripts et crédits restent sous leur nom d’origine.
   avec FFmpeg, `-vf scale=600:600 -c:v libwebp -quality 85` pour MIRAI ; 600:400
   pour HEART. Même principe en 1200 pixels. Ne pas employer l’ancienne illustration
   comportant le titre interne de HEART.
-- L’accueil donne accès aux quatre univers et illustre les deux prototypes. Les visuels de BABYLONE et
+- L’accueil donne accès aux cinq univers et illustre les trois prototypes. Les visuels de BABYLONE et
   CENTURY sont des compositions CSS, sans nouvelles images ni dépendances.
+- DON'T BLINK, DARLING utilise des captures du prototype 0.13.2 (carte 1200/600,
+  fiche 1200) converties en WebP ; aucune image n’est générée pour le site.
 
 ## Vérifier avant publication
 
