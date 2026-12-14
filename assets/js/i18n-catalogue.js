@@ -2203,5 +2203,9 @@ window.YOUTHSEIKO_I18N = {
   "Thriller": [
     "Thriller",
     "スリラー"
+  ],
+  "Boutique": [
+    "Shop",
+    "ショップ"
   ]
 };

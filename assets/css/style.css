@@ -181,6 +181,22 @@ ul { margin: 0; padding: 0; list-style: none; }
   background: rgba(255, 92, 154, 0.12);
 }
 
+.nav a.nav-shop {
+  background: var(--ink);
+  color: var(--cream);
+  font-weight: 800;
+}
+.nav a.nav-shop:hover,
+.nav a.nav-shop:focus-visible {
+  background: var(--rose-vif);
+  color: var(--ink);
+}
+.footer-shop { font-weight: 800; color: var(--rose-vif); }
+.btn-shop { background: var(--jaune); }
+html:not([lang="fr"]) .nav-shop,
+html:not([lang="fr"]) .footer-shop,
+html:not([lang="fr"]) .shop-hero { display: none; }
+
 .nav-toggle {
   display: none;
   flex-direction: column;
