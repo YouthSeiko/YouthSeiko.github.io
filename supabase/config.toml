@@ -6,3 +6,11 @@ verify_jwt = false
 [functions.welcome-player]
 verify_jwt = false
 # Identity is verified against Auth before claiming a delivery.
+
+[functions.create-checkout]
+verify_jwt = false
+# Guests can order; an optional bearer token is validated against /auth/v1/user.
+
+[functions.stripe-webhook]
+verify_jwt = false
+# Stripe authenticates with its signed payload, not a user JWT.
