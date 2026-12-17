@@ -2311,5 +2311,25 @@ window.YOUTHSEIKO_I18N = {
   "Webcam facultative": [
     "Optional webcam",
     "カメラ任意"
+  ],
+  "Galerie d'images": [
+    "Image gallery",
+    "画像ギャラリー"
+  ],
+  "Fermer l'aperçu": [
+    "Close preview",
+    "プレビューを閉じる"
+  ],
+  "Image précédente": [
+    "Previous image",
+    "前の画像"
+  ],
+  "Image suivante": [
+    "Next image",
+    "次の画像"
+  ],
+  "Agrandir l'image": [
+    "Enlarge image",
+    "画像を拡大"
   ]
 };
