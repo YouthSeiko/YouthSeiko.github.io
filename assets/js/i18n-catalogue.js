@@ -2331,5 +2331,13 @@ window.YOUTHSEIKO_I18N = {
   "Agrandir l'image": [
     "Enlarge image",
     "画像を拡大"
+  ],
+  "Voix : OFF — activer la voix japonaise de Yuki": [
+    "Voice: OFF — turn on Yuki’s Japanese voice",
+    "音声：OFF — ユキの日本語音声をオンにする"
+  ],
+  "Voix : ON — couper la voix de Yuki": [
+    "Voice: ON — turn off Yuki’s voice",
+    "音声：ON — ユキの音声をオフにする"
   ]
 };
