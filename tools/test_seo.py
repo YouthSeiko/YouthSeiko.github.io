@@ -1,6 +1,7 @@
 """Check generated SEO pages and public metadata without a browser."""
 from pathlib import Path
 from html.parser import HTMLParser
+from html import unescape
 from urllib.parse import urlsplit,unquote
 import json,unittest,xml.etree.ElementTree as ET,zipfile,re,subprocess
 ROOT=Path(__file__).resolve().parents[1]
@@ -78,8 +79,16 @@ class SeoTests(unittest.TestCase):
    text=(ROOT/urlsplit(url).path.strip('/')/'index.html').read_text(encoding='utf8')
    self.assertNotIn('les-ex-de-lhaut-dela',text)
  def test_press_kit_has_public_assets_and_three_fact_sheets_only(self):
+  expected={'studio-mark.svg','studio-mark.png','og-image.png','project-mirai-1200.webp','project-heart-1200.webp','dont-blink-1200.webp','acte1-trailer.jpg','heroines.png','hana.png','rei.png','boutique.png','mystere.png','mimi-rendez-vous.webp','mimi-only-me.webp','mimi-devotion.webp','mimi-arcade-kimono.webp','mimi-arcade-surprise.webp','facts-fr.txt','facts-en.txt','facts-ja.txt'}
   with zipfile.ZipFile(ROOT/'assets/press/youthseiko-press-kit.zip') as z:
-   self.assertEqual(len(z.namelist()),14);self.assertTrue({'facts-fr.txt','facts-en.txt','facts-ja.txt'}<=set(z.namelist()));self.assertTrue(all('/' not in n for n in z.namelist()))
+   self.assertEqual(set(z.namelist()),expected);self.assertTrue(all('/' not in n for n in z.namelist()))
+   self.assertIn('cartes souvenir',z.read('facts-fr.txt').decode('utf-8'))
+   self.assertIn('souvenir cards',z.read('facts-en.txt').decode('utf-8'))
+   self.assertIn('思い出カード',z.read('facts-ja.txt').decode('utf-8'))
+  for lang,label in [('fr',"Visuel public de DON'T BLINK, DARLING"),('en',"Public DON'T BLINK, DARLING visual"),('ja',"DON'T BLINK, DARLINGの公開ビジュアル")]:
+   page=unescape((ROOT/lang/'presse/index.html').read_text(encoding='utf-8'))
+   self.assertIn('/assets/img/dont-blink-1200.webp',page)
+   self.assertIn(label,page)
  def test_itch_demo_and_store_are_available_in_three_languages(self):
   itch='https://youthseiko.itch.io/les-ex-de-lhaut-del-fr-demo-acte1'
   for lang,label in [('fr','Télécharger sur itch.io'),('en','Download on itch.io'),('ja','itch.ioでダウンロード')]:

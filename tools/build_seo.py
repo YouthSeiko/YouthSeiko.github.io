@@ -133,9 +133,16 @@ def adapt_body(body,lang):
 
 def list_html(routes,lang):return '<ul class="seo-list">'+''.join(f'<li><a href="{link(r,lang)}">{escape(title_for(r,lang).removesuffix(" | Youthseiko"))}</a></li>' for r in routes)+'</ul>'
 PRESS={
- 'fr':('Logos, visuels publics et liens officiels pour découvrir les jeux indépendants de Youthseiko.','Cinq projets, une première salve : W1 · 2026–2027. La démo ACTE 1 de Les EX de l’au-delà est disponible sur Microsoft Store pour PC Windows. MIRAI et DON\'T BLINK, DARLING sont des prototypes en test ; BABYLONE et CENTURY sont en conception.','Le dossier contient uniquement des éléments déjà publics : logos du studio, illustrations de MIRAI et des EX, cinq captures de gameplay (0.2.13-dev), miniature officielle du trailer et fiches de présentation FR/EN/JA.','Crédits : Youthseiko. Pour les interviews et les conditions de réutilisation des visuels, contactez le studio.'),
- 'en':('Logos, public artwork and official links to discover Youthseiko’s independent games.','Five projects, one first wave: W1 · 2026–2027. The ACT 1 demo of Les EX de l’au-delà is available on Microsoft Store for Windows PC. MIRAI and DON\'T BLINK, DARLING are prototypes in testing; BABYLONE and CENTURY are in concept development.','The kit contains public materials only: studio logos, MIRAI and Les EX artwork, five gameplay screenshots (0.2.13-dev), the official trailer thumbnail and FR/EN/JA fact sheets.','Credits: Youthseiko. Contact the studio for interviews and terms for reusing the artwork.'),
- 'ja':('Youthseikoのインディーゲームを紹介する、ロゴ、公開ビジュアル、公式リンク。','5つのプロジェクトによる第一弾、W1 · 2026–2027。「Les EX de l’au-delà」のACTE 1体験版は、Windows PC向けにMicrosoft Storeで配信中。MIRAIとDON\'T BLINK, DARLINGはテスト中のプロトタイプ、BABYLONEとCENTURYは構想段階です。','キットには公開済みの素材のみを収録しています。スタジオロゴ、MIRAIとLes EXのイラスト、ゲーム画面5点（0.2.13-dev）、公式トレーラーのサムネイル、仏・英・日の紹介資料が含まれます。','クレジット：Youthseiko。取材や画像の再利用条件については、スタジオにお問い合わせください。')}
+ 'fr':('Logos, visuels publics et liens officiels pour découvrir les jeux indépendants de Youthseiko.','Cinq projets, une première salve : W1 · 2026–2027. La démo ACTE 1 de Les EX de l’au-delà est disponible sur Microsoft Store pour PC Windows. MIRAI et DON\'T BLINK, DARLING sont des prototypes en test ; BABYLONE et CENTURY sont en conception.','Le dossier contient uniquement des éléments déjà publics : logos du studio, illustrations de MIRAI et des EX de l’au-delà, visuel de DON\'T BLINK, DARLING, cinq cartes souvenir de Mimi, cinq captures de gameplay des EX (0.2.13-dev), miniature officielle du trailer et fiches de présentation FR/EN/JA.','Crédits : Youthseiko. Pour les interviews et les conditions de réutilisation des visuels, contactez le studio.'),
+ 'en':('Logos, public artwork and official links to discover Youthseiko’s independent games.','Five projects, one first wave: W1 · 2026–2027. The ACT 1 demo of Les EX de l’au-delà is available on Microsoft Store for Windows PC. MIRAI and DON\'T BLINK, DARLING are prototypes in testing; BABYLONE and CENTURY are in concept development.','The kit contains public materials only: studio logos, MIRAI and Les EX de l’au-delà artwork, a DON\'T BLINK, DARLING visual, five Mimi souvenir cards, five gameplay screenshots from Les EX (0.2.13-dev), the official trailer thumbnail and FR/EN/JA fact sheets.','Credits: Youthseiko. Contact the studio for interviews and terms for reusing the artwork.'),
+ 'ja':('Youthseikoのインディーゲームを紹介する、ロゴ、公開ビジュアル、公式リンク。','5つのプロジェクトによる第一弾、W1 · 2026–2027。「Les EX de l’au-delà」のACTE 1体験版は、Windows PC向けにMicrosoft Storeで配信中。MIRAIとDON\'T BLINK, DARLINGはテスト中のプロトタイプ、BABYLONEとCENTURYは構想段階です。','キットには公開済みの素材のみを収録しています。スタジオロゴ、MIRAIとLes EX de l’au-delàのイラスト、DON\'T BLINK, DARLINGのビジュアル、ミミの思い出カード5点、Les EXのゲーム画面5点（0.2.13-dev）、公式トレーラーのサムネイル、仏・英・日の紹介資料が含まれます。','クレジット：Youthseiko。取材や画像の再利用条件については、スタジオにお問い合わせください。')}
+PRESS_VISUALS=[
+ ('assets/img/studio-mark.png',512,512,{'fr':'Logo du studio Youthseiko','en':'Youthseiko studio logo','ja':'Youthseikoスタジオのロゴ'}),
+ ('assets/img/project-mirai-1200.webp',1200,1200,{'fr':'Illustration publique de MIRAI','en':'Public MIRAI artwork','ja':'MIRAIの公開イラスト'}),
+ ('assets/img/project-heart-1200.webp',1200,800,{'fr':'Illustration publique des EX de l’au-delà','en':'Public Les EX de l’au-delà artwork','ja':'Les EX de l’au-delàの公開イラスト'}),
+ ('assets/img/dont-blink-1200.webp',1200,675,{'fr':'Visuel public de DON\'T BLINK, DARLING','en':'Public DON\'T BLINK, DARLING visual','ja':'DON\'T BLINK, DARLINGの公開ビジュアル'}),
+]
+PRESS_KIT_ASSETS=['assets/img/studio-mark.svg','assets/img/studio-mark.png','assets/img/og-image.png','assets/img/project-mirai-1200.webp','assets/img/project-heart-1200.webp','assets/img/dont-blink-1200.webp','assets/img/acte1-trailer.jpg','assets/media/les-ex/screens/heroines.png','assets/media/les-ex/screens/hana.png','assets/media/les-ex/screens/rei.png','assets/media/les-ex/screens/boutique.png','assets/media/les-ex/screens/mystere.png','assets/media/dont-blink/souvenirs/mimi-rendez-vous.webp','assets/media/dont-blink/souvenirs/mimi-only-me.webp','assets/media/dont-blink/souvenirs/mimi-devotion.webp','assets/media/dont-blink/souvenirs/mimi-arcade-kimono.webp','assets/media/dont-blink/souvenirs/mimi-arcade-surprise.webp']
 
 def page(route,lang):
  title=title_for(route,lang);url=BASE+link(route,lang);graph=[];image='/assets/img/og-image.png';kind='website'
@@ -170,8 +177,7 @@ def page(route,lang):
  elif route=='presse':
   desc=PRESS[lang][0]
   content=f'<h1>{escape(tr("Presse et médias",lang))}</h1>'+''.join('<p>'+escape(t)+'</p>' for t in PRESS[lang])+f'<p><a class="btn btn-primary" href="/assets/press/youthseiko-press-kit.zip" download>{escape(tr("Télécharger le dossier de presse",lang))}</a></p><p><a href="mailto:youthseiko@gmail.com">youthseiko@gmail.com</a></p>'+list_html(['jeux/'+s for _,s,_ in GAMES],lang)+'<p><a href="https://youtu.be/mtY2pzi8atQ" target="_blank" rel="noopener noreferrer">YouTube · Les EX de l’au-delà</a></p>'
-  labels={'fr':['Logo du studio Youthseiko','Illustration publique de MIRAI','Illustration publique des EX de l’au-delà'],'en':['Youthseiko studio logo','Public MIRAI artwork','Public Les EX de l’au-delà artwork'],'ja':['Youthseikoスタジオのロゴ','MIRAIの公開イラスト','Les EX de l’au-delàの公開イラスト']}[lang]
-  gallery='<div class="seo-press-grid">'+''.join(f'<figure><a href="/assets/img/{name}" download><img src="/assets/img/{name}" alt="{escape(label,quote=True)}" width="600" height="400" loading="lazy"><figcaption>{escape(label)}</figcaption></a></figure>' for name,label in zip(['studio-mark.png','project-mirai-1200.webp','project-heart-1200.webp'],labels))+'</div>'
+  gallery='<div class="seo-press-grid">'+''.join(f'<figure><a href="/{path}" download><img src="/{path}" alt="{escape(label,quote=True)}" width="{w}" height="{h}" loading="lazy"><figcaption>{escape(label)}</figcaption></a></figure>' for path,w,h,labels in PRESS_VISUALS for label in [labels[lang]])+'</div>'
   content+=gallery
  else:
   routes=([r for r in PUBLIC if r.startswith(route+'/')] if route in ('carnet','actualites') else [r for r in ROUTES if r and r!='pages'])
@@ -224,14 +230,13 @@ def build():
  out['sitemap.txt']=('\n'.join(urls)+'\n').encode()
  kit=io.BytesIO()
  with zipfile.ZipFile(kit,'w',zipfile.ZIP_DEFLATED) as archive:
-  selected=['assets/img/studio-mark.svg','assets/img/studio-mark.png','assets/img/og-image.png','assets/img/project-mirai-1200.webp','assets/img/project-heart-1200.webp','assets/img/acte1-trailer.jpg','assets/media/les-ex/screens/heroines.png','assets/media/les-ex/screens/hana.png','assets/media/les-ex/screens/rei.png','assets/media/les-ex/screens/boutique.png','assets/media/les-ex/screens/mystere.png']
-  for source in selected:
-   info=zipfile.ZipInfo(Path(source).name,date_time=(2026,11,14,0,0,0));payload=(ROOT/source).read_bytes()
+  for source in PRESS_KIT_ASSETS:
+   info=zipfile.ZipInfo(Path(source).name,date_time=(2026,12,17,0,0,0));payload=(ROOT/source).read_bytes()
    if source.endswith('.svg'):payload=payload.replace(b'\r\n',b'\n')
    archive.writestr(info,payload)
   for lang in LANGS:
    text='Youthseiko — W1 · 2026–2027\n\n'+'\n\n'.join(PRESS[lang])+'\n\n'+ '\n'.join(BASE+link('jeux/'+s,lang) for _,s,_ in GAMES)+'\nhttps://apps.microsoft.com/detail/9NKH7Z996H68\nhttps://youtu.be/mtY2pzi8atQ\nContact: youthseiko@gmail.com\n'
-   archive.writestr(zipfile.ZipInfo('facts-'+lang+'.txt',date_time=(2026,11,14,0,0,0)),text.encode('utf-8'))
+   archive.writestr(zipfile.ZipInfo('facts-'+lang+'.txt',date_time=(2026,12,17,0,0,0)),text.encode('utf-8'))
  out['assets/press/youthseiko-press-kit.zip']=kit.getvalue()
  return out
 if __name__=='__main__':
