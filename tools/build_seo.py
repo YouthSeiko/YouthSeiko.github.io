@@ -106,7 +106,60 @@ for prefix,items in [('carnet',NOTES),('actualites',NEWS)]:
   if len(h.children)==1 and isinstance(h.children[0],Node) and h.children[0].tag=='a':h.children=h.children[0].children
   PUBLIC[prefix+'/'+slug]=body
 
+SEO_TITLES={
+ ('jeux/les-ex-de-lau-dela','fr'):"💗 Les EX de l’au-delà — Visual novel romance · Démo PC | Youthseiko",
+ ('jeux/les-ex-de-lau-dela','en'):"💗 Les EX de l’au-delà — Romance visual novel · Free PC demo | Youthseiko",
+}
+SEO_DESCS={
+ ('jeux/project-mirai','fr'):"Project MIRAI est un shooter arcade vertical sur Android : incarnez Akari, esquivez, tirez et affrontez un boss dans un univers anime organique.",
+ ('jeux/project-mirai','en'):"Project MIRAI is a vertical arcade shooter for Android: play Akari, dodge, shoot and face a two-phase boss in a vivid organic anime world.",
+ ('jeux/project-mirai','ja'):"『PROJECT MIRAI』は、アカリとなって戦うAndroid向け縦スクロール・アーケードシューター。敵をかわし、撃ち、ボスに挑む、有機的なアニメ世界のプロトタイプ。",
+ ('jeux/project-babylone','fr'):"Project BABYLONE est un action-RPG Metroidvania en conception : explorez un complexe de cubes infini, résolvez ses secrets et trouvez la sortie.",
+ ('jeux/project-babylone','en'):"Project BABYLONE is an action-RPG Metroidvania in concept development: explore an endless cube complex, solve its secrets and find the exit.",
+ ('jeux/project-babylone','ja'):"『PROJECT BABYLONE』は構想中のアクションRPG／メトロイドヴァニア。無限に広がる立方体の複合施設を探索し、秘密を解き、出口を見つけよう。",
+ ('jeux/project-century','fr'):"Project CENTURY est un visual novel de simulation et gestion en conception : gérez le quotidien, le budget et une relation qui évolue.",
+ ('jeux/project-century','en'):"Project CENTURY is a visual novel with simulation and management elements in concept development: manage daily life, your budget and a growing relationship.",
+ ('jeux/project-century','ja'):"『PROJECT CENTURY』は構想中のビジュアルノベル／シミュレーション。日々の暮らしと家計をやりくりし、大切な人との関係を見守る物語。",
+ ('jeux/dont-blink-darling','fr'):"DON'T BLINK, DARLING mêle romance et horreur psychologique dans un duel de regard avec Mimi, fille-chat rose. Prototype jouable sur PC Windows.",
+ ('jeux/dont-blink-darling','en'):"DON'T BLINK, DARLING blends romance and psychological horror in a staring duel with pink catgirl Mimi. Playable prototype on Windows PC, optional webcam.",
+ ('jeux/dont-blink-darling','ja'):"『DON'T BLINK, DARLING』は、ピンクの猫耳ミミとにらめっこで対決するロマンス×サイコホラーのプロトタイプ。Windows PC向け、カメラは任意。",
+ ('actualites','fr'):"Toutes les actualités de Youthseiko : sorties de démos, prototypes, nouveaux jeux et coulisses du studio indépendant, en français.",
+ ('actualites','en'):"All Youthseiko news: demo releases, prototypes, new games and behind-the-scenes updates from the independent game studio.",
+ ('actualites','ja'):"Youthseikoの最新ニュース。体験版の公開、プロトタイプの進捗、新作発表、スタジオの制作風景をお届けします。",
+ ('actualites/demo-acte-1-microsoft-store','fr'):"La démo ACTE 1 de Les EX de l’au-delà est disponible sur Microsoft Store pour PC Windows : rencontrez les quatre héroïnes et faites vos premiers choix à Aozora.",
+ ('actualites/demo-acte-1-microsoft-store','en'):"The ACT 1 demo of Les EX de l’au-delà is out on Microsoft Store for Windows PC. Meet the four heroines and make your first choices at Aozora High, free.",
+ ('actualites/demo-acte-1-microsoft-store','ja'):"『Les EX de l’au-delà』ACTE 1体験版がMicrosoft Storeで配信中。Windows PC向けに無料で、青空高校で4人のヒロインと出会い、最初の選択を体験できます。",
+ ('actualites/demo-itch-io','fr'):"La démo ACTE 1 de Les EX de l’au-delà arrive aussi sur itch.io : téléchargez-la pour PC Windows et découvrez le visual novel romantique de Youthseiko.",
+ ('actualites/demo-itch-io','en'):"The ACT 1 demo of Les EX de l’au-delà is also available on itch.io for Windows PC. Try Youthseiko’s romance visual novel and meet its four heroines.",
+ ('actualites/demo-itch-io','ja'):"『Les EX de l’au-delà』ACTE 1体験版がitch.ioにも登場。Windows PC向けに配信中で、4人のヒロインとの恋愛ビジュアルノベルを無料で楽しめます。",
+ ('actualites/dont-blink-darling','fr'):"DON'T BLINK, DARLING rejoint la W1 : un duel de regard entre romance et horreur psychologique porté par Mimi. Prototype 0.13.2 jouable sur PC Windows.",
+ ('actualites/dont-blink-darling','en'):"Youthseiko unveils DON'T BLINK, DARLING, a staring duel between romance and psychological horror starring Mimi. Prototype 0.13.2 is playable on Windows PC.",
+ ('actualites/dont-blink-darling','ja'):"スタジオに5つ目の扉が加わります。ロマンスとサイコホラーが交差する、ミミが主役のにらめっこ対決『DON'T BLINK, DARLING』。プロトタイプ0.13.2はWindows PCでプレイ可能。",
+ ('actualites/mirai-premiers-tests-android','ja'):"『PROJECT MIRAI』のAndroid向けテストプレイがスタート。アカリとなって縦画面のアーケードバトルを楽しむ、初期プロトタイプの手応えをお届けします。",
+ ('actualites/yuki-3d-et-desktop','fr'):"Yuki sort du cadre : études 3D, version animée et application Windows où la mascotte du studio se promène sur votre bureau, en trois langues.",
+ ('actualites/yuki-3d-et-desktop','en'):"Yuki steps out of the frame: 3D studies, an animated version and a Windows desktop app where the studio mascot wanders across your screen in three languages.",
+ ('actualites/yuki-3d-et-desktop','ja'):"Yukiが画面の枠を飛び出します。3Dスタディ、アニメーション版、そしてWindowsデスクトップを歩き回るアプリ。スタジオのマスコットを3言語でお届け。",
+ ('actualites/yuki-desktop-halloween','fr'):"Yuki Desktop 2D fête Halloween : sa version 2D se promène sur votre bureau Windows, gratuitement et sans achats intégrés. Voix japonaise optionnelle.",
+ ('actualites/yuki-desktop-halloween','en'):"Yuki Desktop 2D arrives for Halloween: her little 2D self wanders across your Windows desktop, free with no in-app purchases and optional Japanese voice.",
+ ('actualites/yuki-desktop-halloween','ja'):"ハロウィンに合わせて『Yuki Desktop 2D』が登場。小さくなったユキがWindowsデスクトップを歩き回る無料アプリ。アプリ内課金なし、日本語音声は任意です。",
+ ('carnet','fr'):"Le Carnet de YU : notes de développement, idées d’écriture et réflexions du créateur de Youthseiko sur ses jeux et ses univers.",
+ ('carnet','en'):"YU’s Journal: development notes, writing ideas and reflections from the Youthseiko creator about her games and worlds.",
+ ('carnet','ja'):"『YUの開発ノート』。Youthseikoのクリエイターが、ゲーム制作のメモや執筆のアイデア、世界観への思いを綴ります。",
+ ('carnet/mirai-le-confort-en-portrait','fr'):"YU raconte comment le confort en portrait guide MIRAI : lisibilité, commandes tactiles et gestes simples pour garder le plaisir de jouer.",
+ ('carnet/mirai-le-confort-en-portrait','en'):"YU explains how portrait comfort shapes MIRAI: readable action, simple touch controls and ergonomics that keep mobile play enjoyable.",
+ ('carnet/quatre-rencontres-beaucoup-de-repartie','fr'):"« Avec HEART, j’ai envie qu’une réplique donne envie de lire la suivante. » YU partage ses idées d’écriture pour Les EX de l’au-delà.",
+ ('carnet/quatre-rencontres-beaucoup-de-repartie','en'):"“With HEART, I want each line to make you want to read the next.” YU shares her writing ideas for Les EX de l’au-delà and its four heroines.",
+ ('carnet/un-masque-plusieurs-univers','fr'):"« Le plus difficile avec plusieurs univers en tête ? Accepter qu’une idée attende son tour. » YU raconte comment elle organise ses projets créatifs.",
+ ('carnet/un-masque-plusieurs-univers','en'):"“The hardest part of having several worlds in mind? Letting an idea wait its turn.” YU shares how she organises her creative projects and keeps them moving.",
+ ('pages','fr'):"Toutes les pages de Youthseiko : accueil, fiches de jeux, actualités, carnet de YU, dossier de presse et pages presse en français, anglais et japonais.",
+ ('pages','en'):"All Youthseiko pages: home, game pages, news, YU’s journal, press and media kit in French, English and Japanese.",
+ ('pages','ja'):"Youthseikoの全ページ一覧。ホーム、ゲーム紹介、ニュース、YUの開発ノート、プレス向け情報を掲載しています。",
+ ('presse','fr'):"Dossier de presse Youthseiko : logos, visuels de MIRAI, Les EX de l’au-delà et DON'T BLINK, DARLING, cartes souvenir, captures et fiches FR/EN/JA.",
+ ('presse','en'):"Youthseiko press kit: logos, MIRAI, Les EX de l’au-delà and DON'T BLINK, DARLING artwork, souvenir cards, gameplay screenshots and FR/EN/JA fact sheets.",
+ ('presse','ja'):"Youthseikoのプレスキット。ロゴ、MIRAI、Les EX de l’au-delà、DON'T BLINK, DARLINGのビジュアル、思い出カード、ゲーム画面、仏英日の紹介資料を収録。",
+}
 def title_for(route,lang):
+ if (route,lang) in SEO_TITLES:return SEO_TITLES[(route,lang)]
  if route in PUBLIC:
   h=next(n for n in PUBLIC[route].walk() if n.tag=='h1');name=norm(localized(h,lang).text())
   if route=='jeux/les-ex-de-lau-dela':name+=' — '+{'fr':'Visual novel romance · Démo gratuite PC Windows','en':'Romance visual novel · Free Windows PC demo','ja':'恋愛ビジュアルノベル · Windows PC無料体験版'}[lang]
@@ -155,6 +208,7 @@ def page(route,lang):
   body=adapt_body(PUBLIC[route],lang)
   paragraphs=[norm(n.text()) for n in body.walk() if n.tag=='p' and len(norm(n.text()))>70]
   desc=(paragraphs[0] if paragraphs else title)[:180]
+  desc=SEO_DESCS.get((route,lang),desc)
   pic=next((n.attrs['src'] for n in body.walk() if n.tag=='img' and n.attrs.get('src')),None)
   if pic:image=pic
   if game=='heart':image='/assets/media/les-ex/screens/heroines-1600.webp'
@@ -175,13 +229,13 @@ def page(route,lang):
    from heart_page import render as render_heart
    content=render_heart(lang)
  elif route=='presse':
-  desc=PRESS[lang][0]
+  desc=SEO_DESCS.get((route,lang),PRESS[lang][0])
   content=f'<h1>{escape(tr("Presse et médias",lang))}</h1>'+''.join('<p>'+escape(t)+'</p>' for t in PRESS[lang])+f'<p><a class="btn btn-primary" href="/assets/press/youthseiko-press-kit.zip" download>{escape(tr("Télécharger le dossier de presse",lang))}</a></p><p><a href="mailto:youthseiko@gmail.com">youthseiko@gmail.com</a></p>'+list_html(['jeux/'+s for _,s,_ in GAMES],lang)+'<p><a href="https://youtu.be/mtY2pzi8atQ" target="_blank" rel="noopener noreferrer">YouTube · Les EX de l’au-delà</a></p>'
   gallery='<div class="seo-press-grid">'+''.join(f'<figure><a href="/{path}" download><img src="/{path}" alt="{escape(label,quote=True)}" width="{w}" height="{h}" loading="lazy"><figcaption>{escape(label)}</figcaption></a></figure>' for path,w,h,labels in PRESS_VISUALS for label in [labels[lang]])+'</div>'
   content+=gallery
  else:
   routes=([r for r in PUBLIC if r.startswith(route+'/')] if route in ('carnet','actualites') else [r for r in ROUTES if r and r!='pages'])
-  desc=title.removesuffix(' | Youthseiko')+' — Youthseiko · W1 · 2026–2027'
+  desc=SEO_DESCS.get((route,lang),title.removesuffix(' | Youthseiko')+' — Youthseiko · W1 · 2026–2027')
   content='<h1>'+escape(title.removesuffix(' | Youthseiko'))+'</h1>'+list_html(routes,lang)
  graph.append({'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':tr('Accueil',lang),'item':BASE+link('',lang)},{'@type':'ListItem','position':2,'name':title.removesuffix(' | Youthseiko'),'item':url}]})
  shop_nav=f'<a class="nav-shop" href="{link("boutique","fr")}">Boutique</a>' if lang=='fr' else ''
