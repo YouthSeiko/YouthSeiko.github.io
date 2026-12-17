@@ -5,6 +5,31 @@
   var navToggle = document.getElementById("navToggle");
   var nav = document.getElementById("nav");
 
+  // Secrets and glitch mode are optional: defer their CSS/JS until idle or first interaction.
+  var secretsState = "idle";
+  var secretsQueue = [];
+  function loadSecrets() {
+    if (secretsState !== "idle") return;
+    secretsState = "loading";
+    ["assets/css/secrets.css?v=20261027-2", "assets/css/glitch.css?v=20261028-1"].forEach(function (href) {
+      var link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = "/" + href;
+      document.head.appendChild(link);
+    });
+    var script = document.createElement("script");
+    script.src = "/assets/js/secrets.js?v=20261027-3";
+    script.addEventListener("load", function () {
+      secretsState = "ready";
+      while (secretsQueue.length) secretsQueue.shift()();
+    });
+    script.addEventListener("error", function () {
+      secretsState = "failed";
+      while (secretsQueue.length) secretsQueue.shift()();
+    });
+    document.body.appendChild(script);
+  }
+
   // Header shadow on scroll
   function onScroll() {
     if (window.scrollY > 12) {
@@ -307,9 +332,17 @@
       voiceStatus.textContent = "Yuki a glissé un mot écrit. Cette réplique est silencieuse.";
       scheduleHide();
     }
-    talk.addEventListener("click", function () {
+    function yukiInteraction() {
       var interaction = new CustomEvent("youthseiko:yuki-interaction", { cancelable: true, detail: { say: saySecret } });
       if (document.dispatchEvent(interaction)) sayHello(true);
+    }
+    talk.addEventListener("click", function () {
+      if (secretsState === "ready" || secretsState === "failed") {
+        yukiInteraction();
+      } else {
+        secretsQueue.push(yukiInteraction);
+        loadSecrets();
+      }
     });
     voiceToggle.addEventListener("click", function () {
       if (voiceEnabled && !needsGesture) {
@@ -336,11 +369,14 @@
         hideBubble();
       }
     });
+    function autoGreets() {
+      return window.matchMedia("(min-width: 761px)").matches;
+    }
     window.addEventListener("pageshow", function (event) {
       if (event.persisted) {
         needsGesture = true;
         updateVoiceButton();
-        sayHello(false);
+        if (autoGreets()) sayHello(false);
       }
     });
     document.addEventListener("visibilitychange", function () {
@@ -356,6 +392,15 @@
     document.addEventListener("click", function (event) {
       if (event.target.closest("[data-modal]")) stopVoice();
     });
-    sayHello(false);
+    if (autoGreets()) sayHello(false);
+  }
+
+  ["pointerdown", "keydown", "touchstart"].forEach(function (type) {
+    window.addEventListener(type, loadSecrets, { once: true, passive: true, capture: true });
+  });
+  if ("requestIdleCallback" in window) {
+    window.requestIdleCallback(loadSecrets, { timeout: 1500 });
+  } else {
+    window.setTimeout(loadSecrets, 800);
   }
 })();

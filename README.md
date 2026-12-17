@@ -140,7 +140,7 @@ japonophone externe. Les scripts et crédits restent sous leur nom d’origine.
 - Pour régénérer, lancer le moteur VOICEVOX local puis
   `python tools/generate_yuki.py` (Python et FFmpeg). Le moteur et les WAV bruts
   restent hors dépôt ; les clips inchangés sont conservés.
-- `assets/img/studio-mascot.jpg` : image fournie par le studio, conservée telle quelle.
+- `assets/img/studio-mascot.webp` : version WebP 384×288 (qualité 82) de `assets/img/studio-mascot.jpg`, image fournie par le studio et conservée comme source.
 - `assets/img/project-mirai-keyart.png` : illustration d’accueil du prototype MIRAI.
 - Les PNG sources des deux projets sont conservés. Le site affiche leurs variantes
   WebP en 600 et 1200 pixels pour charger moins de données sur mobile. Conversion
