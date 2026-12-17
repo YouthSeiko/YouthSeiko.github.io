@@ -1,0 +1,15 @@
+.dbd-showcase { --mimi-accent: #ffd0e3; --mimi-line:#db89ac55; }
+.dbd-showcase .dbd-cover { margin-block: 1.5rem; }
+.dbd-showcase .dbd-cover img,.dbd-showcase figure img { width:100%; height:auto; display:block; border-radius:12px; }
+.dbd-showcase .dbd-jump {display:flex; flex-wrap:wrap; gap:.6rem; margin:1.35rem 0 1.65rem; }
+.dbd-showcase .dbd-jump a {display:inline-flex; min-height:44px; align-items:center; padding:.25rem .85rem; border:1px solid var(--mimi-line); border-radius:999px; color:inherit; font-weight:650;}
+.dbd-showcase .dbd-jump a:focus-visible {outline:2px solid currentColor; outline-offset:3px;}
+.dbd-showcase .dbd-section { margin:1.65rem 0; padding:clamp(1rem, 3vw, 1.6rem); border:1px solid var(--mimi-line); border-radius:18px; background:rgba(207,96,140,.07); scroll-margin-top:6rem; }
+.dbd-showcase .dbd-section h2 {margin-top:0;}
+.dbd-showcase .dbd-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:1rem; }
+.dbd-showcase .dbd-pair figure {margin:0; min-width:0;}
+.dbd-showcase .dbd-pair figcaption {margin-top:.45rem; line-height:1.42; font-size:.9rem;}
+@media (max-width:640px) { .dbd-showcase .dbd-pair { grid-template-columns:1fr; } }
+
+
+.modal-body .dbd-jump { display: none; }
