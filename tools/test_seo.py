@@ -79,7 +79,7 @@ class SeoTests(unittest.TestCase):
    text=(ROOT/urlsplit(url).path.strip('/')/'index.html').read_text(encoding='utf8')
    self.assertNotIn('les-ex-de-lhaut-dela',text)
  def test_press_kit_has_public_assets_and_three_fact_sheets_only(self):
-  expected={'studio-mark.svg','studio-mark.png','og-image.png','project-mirai-1200.webp','project-heart-1200.webp','dont-blink-1200.webp','acte1-trailer.jpg','heroines.png','hana.png','rei.png','boutique.png','mystere.png','mimi-rendez-vous.webp','mimi-only-me.webp','mimi-devotion.webp','mimi-arcade-kimono.webp','mimi-arcade-surprise.webp','facts-fr.txt','facts-en.txt','facts-ja.txt'}
+  expected={'studio-mark.svg','studio-mark.png','og-image.png','project-mirai-1200.webp','project-heart-1200.webp','dont-blink-1200.webp','acte1-trailer.jpg','heroines.webp','hana.webp','rei.webp','boutique.webp','mystere.webp','mimi-rendez-vous.webp','mimi-only-me.webp','mimi-devotion.webp','mimi-arcade-kimono.webp','mimi-arcade-surprise.webp','facts-fr.txt','facts-en.txt','facts-ja.txt'}
   with zipfile.ZipFile(ROOT/'assets/press/youthseiko-press-kit.zip') as z:
    self.assertEqual(set(z.namelist()),expected);self.assertTrue(all('/' not in n for n in z.namelist()))
    self.assertIn('cartes souvenir',z.read('facts-fr.txt').decode('utf-8'))
