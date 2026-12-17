@@ -195,7 +195,7 @@ PRESS_VISUALS=[
  ('assets/img/project-heart-1200.webp',1200,800,{'fr':'Illustration publique des EX de l’au-delà','en':'Public Les EX de l’au-delà artwork','ja':'Les EX de l’au-delàの公開イラスト'}),
  ('assets/img/dont-blink-1200.webp',1200,675,{'fr':'Visuel public de DON\'T BLINK, DARLING','en':'Public DON\'T BLINK, DARLING visual','ja':'DON\'T BLINK, DARLINGの公開ビジュアル'}),
 ]
-PRESS_KIT_ASSETS=['assets/img/studio-mark.svg','assets/img/studio-mark.png','assets/img/og-image.png','assets/img/project-mirai-1200.webp','assets/img/project-heart-1200.webp','assets/img/dont-blink-1200.webp','assets/img/acte1-trailer.jpg','assets/media/les-ex/screens/heroines.png','assets/media/les-ex/screens/hana.png','assets/media/les-ex/screens/rei.png','assets/media/les-ex/screens/boutique.png','assets/media/les-ex/screens/mystere.png','assets/media/dont-blink/souvenirs/mimi-rendez-vous.webp','assets/media/dont-blink/souvenirs/mimi-only-me.webp','assets/media/dont-blink/souvenirs/mimi-devotion.webp','assets/media/dont-blink/souvenirs/mimi-arcade-kimono.webp','assets/media/dont-blink/souvenirs/mimi-arcade-surprise.webp']
+PRESS_KIT_ASSETS=['assets/img/studio-mark.svg','assets/img/studio-mark.png','assets/img/og-image.png','assets/img/project-mirai-1200.webp','assets/img/project-heart-1200.webp','assets/img/dont-blink-1200.webp','assets/img/acte1-trailer.jpg','assets/media/les-ex/screens/heroines-1600.webp','assets/media/les-ex/screens/hana-1600.webp','assets/media/les-ex/screens/rei-1600.webp','assets/media/les-ex/screens/boutique-1600.webp','assets/media/les-ex/screens/mystere-1600.webp','assets/media/dont-blink/souvenirs/mimi-rendez-vous.webp','assets/media/dont-blink/souvenirs/mimi-only-me.webp','assets/media/dont-blink/souvenirs/mimi-devotion.webp','assets/media/dont-blink/souvenirs/mimi-arcade-kimono.webp','assets/media/dont-blink/souvenirs/mimi-arcade-surprise.webp']
 
 def page(route,lang):
  title=title_for(route,lang);url=BASE+link(route,lang);graph=[];image='/assets/img/og-image.png';kind='website'
@@ -285,7 +285,7 @@ def build():
  kit=io.BytesIO()
  with zipfile.ZipFile(kit,'w',zipfile.ZIP_DEFLATED) as archive:
   for source in PRESS_KIT_ASSETS:
-   info=zipfile.ZipInfo(Path(source).name,date_time=(2026,12,17,0,0,0));payload=(ROOT/source).read_bytes()
+   info=zipfile.ZipInfo(Path(source).name.replace('-1600.webp','.webp'),date_time=(2026,12,17,0,0,0));payload=(ROOT/source).read_bytes()
    if source.endswith('.svg'):payload=payload.replace(b'\r\n',b'\n')
    archive.writestr(info,payload)
   for lang in LANGS:
