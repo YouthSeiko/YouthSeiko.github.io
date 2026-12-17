@@ -214,7 +214,7 @@
     function updateVoiceButton() {
       voiceToggle.textContent = voiceEnabled && needsGesture ? "Écouter" : voiceEnabled ? "Voix : ON" : "Voix : OFF";
       voiceToggle.setAttribute("aria-pressed", String(voiceEnabled));
-      voiceToggle.setAttribute("aria-label", voiceEnabled && needsGesture ? "Écouter Yuki en japonais" : voiceEnabled ? "Couper la voix de Yuki" : "Activer la voix japonaise de Yuki");
+      voiceToggle.setAttribute("aria-label", voiceEnabled && needsGesture ? "Écouter Yuki en japonais" : voiceEnabled ? "Voix : ON — couper la voix de Yuki" : "Voix : OFF — activer la voix japonaise de Yuki");
     }
     function stopVoice() {
       playToken += 1;
