@@ -24,7 +24,12 @@ paiement réel.
 | `fr/boutique/merci.html` | Page de retour Stripe (aperçu), vide le panier local |
 
 Slugs : `tee-mirai`, `poster-heart`, `tote-babylone`, `mug-century`, `stickers-yuki`,
-`artbook-wave1`.
+`artbook-wave1`, `porte-cle-milky-candy`.
+
+Le porte-clé **Milky-Candy — DON'T BLINK, DARLING** est un produit « Bientôt disponible » :
+prix à venir, non achetable, précommandes annoncées pour le **14 février 2027**.
+Dimensions : 130 × 80 mm. Il est aussi présenté dans la section Goodies de la fiche
+`/fr/jeux/dont-blink-darling/`.
 
 ## Ce qui est simulé
 
