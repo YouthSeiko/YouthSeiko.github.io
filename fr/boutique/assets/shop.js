@@ -147,6 +147,31 @@
         livraison: "Expédition suivie après la date de sortie.",
       },
     },
+    {
+      id: "porte-cle-milky-candy",
+      slug: "porte-cle-milky-candy",
+      name: "Porte-clé Milky-Candy — DON'T BLINK, DARLING",
+      game: "DON'T BLINK, DARLING",
+      gameKey: "dont-blink-darling",
+      type: "Porte-clé acrylique",
+      price: null,
+      soon: true,
+      badge: "Bientôt",
+      badgeTone: "badge--soon",
+      tint: "#fff7fb",
+      tag: "#ff5c9a",
+      art: { shape: "photo", img: "assets/img/keychain-milky-candy-1200.webp", fit: "xMidYMid meet" },
+      alt: "Porte-clé Milky-Candy en forme de sachet de bonbons avec sakura",
+      sizes: ["Taille unique"],
+      stock: "Bientôt disponible — précommandes le 14 février 2027",
+      short: "Un sachet de bonbons en acrylique transparent, rempli de sakura et de petits cœurs, avec mousqueton rose et breloque cœur.",
+      details: {
+        matiere: "Acrylique transparent imprimé, mousqueton métal rose, breloque cœur.",
+        taille: "130 × 80 mm.",
+        livraison: "Précommandes ouvertes le 14 février 2027. Expédition communiquée ultérieurement.",
+        preorder: "Bientôt disponible. Les précommandes ouvrent le 14 février 2027, jour de la Saint-Valentin. Le prix sera annoncé avant l’ouverture.",
+      },
+    },
   ];
 
   var BY_SLUG = {};
@@ -276,6 +301,9 @@
   };
 
   function mock(p) {
+    if (p.art && p.art.shape === "photo" && p.art.img) {
+      return '<img class="product-photo" src="' + p.art.img + '" alt="' + String(p.alt || p.name).replace(/"/g, "&quot;") + '" loading="lazy">';
+    }
     var shape = SHAPES[p.art.shape] || SHAPES.poster;
     return shape(p, p.name);
   }
@@ -408,7 +436,7 @@
   function cartSubtotal() {
     return cart.reduce(function (n, l) {
       var p = BY_SLUG[l.slug];
-      return n + (p ? p.price * l.qty : 0);
+      return n + (p && p.price != null ? p.price * l.qty : 0);
     }, 0);
   }
 
@@ -421,6 +449,7 @@
   function addToCart(slug, size, qty) {
     var p = BY_SLUG[slug];
     if (!p) return;
+    if (p.soon || p.price == null) { toast("Bientôt disponible — précommandes le 14 février 2027"); return; }
     qty = Math.max(1, qty | 0);
     size = size || p.sizes[0];
     var line = cart.find(function (l) { return l.slug === slug && l.size === size; });
@@ -467,8 +496,10 @@
       '<h3 class="card-name"><a href="produit.html?p=' + p.slug + '">' + typo(p.name) + "</a></h3>" +
       '<span class="card-type">' + p.type + "</span>" +
       '<div class="card-foot">' +
-      '<span class="price">' + money(p.price) + "</span>" +
-      '<button class="btn-add" type="button" data-add="' + p.slug + '" aria-label="Ajouter ' + typo(p.name) + ' au panier">Ajouter</button>' +
+      '<span class="price">' + (p.price == null ? "Prix à venir" : money(p.price)) + "</span>" +
+      (p.soon
+        ? '<button class="btn-add" type="button" disabled aria-disabled="true">Bientôt</button>'
+        : '<button class="btn-add" type="button" data-add="' + p.slug + '" aria-label="Ajouter ' + typo(p.name) + ' au panier">Ajouter</button>') +
       "</div>" +
       "</div>" +
       "</article>"
@@ -490,10 +521,9 @@
       var game = grid.getAttribute("data-game") || "";
       var list = PRODUCTS.filter(function (p) { return !game || p.gameKey === game; }).slice(0, limit);
       if (!game) {
-        // Mise en avant : précommandes puis stock.
-        list = PRODUCTS.slice().sort(function (a, b) {
-          return (a.badge === "Précommande" ? 0 : 1) - (b.badge === "Précommande" ? 0 : 1);
-        }).slice(0, limit);
+        // Mise en avant : bientôt, précommandes, puis stock.
+        var rank = function (item) { return item.soon ? 0 : item.badge === "Précommande" ? 1 : 2; };
+        list = PRODUCTS.slice().sort(function (a, b) { return rank(a) - rank(b); }).slice(0, limit);
       }
       grid.innerHTML = list.map(cardHTML).join("");
     });
@@ -518,7 +548,7 @@
       "</div>" +
       "</div>" +
       '<div class="cart-side">' +
-      '<span class="price">' + money(p.price * line.qty) + "</span>" +
+      '<span class="price">' + (p.price == null ? "Prix à venir" : money(p.price * line.qty)) + "</span>" +
       '<button class="remove" type="button" data-remove="' + index + '">Retirer</button>' +
       "</div>" +
       "</div>"
@@ -594,7 +624,7 @@
       '<div class="pdp-info">' +
       '<span class="game-tag" style="--tag:' + p.tag + '">' + p.game + " · " + p.type + "</span>" +
       "<h1>" + typo(p.name) + "</h1>" +
-      '<div class="pdp-price"><span class="price">' + money(p.price) + '</span><span class="tax">TVA incluse, hors livraison</span></div>' +
+      '<div class="pdp-price"><span class="price">' + (p.price == null ? "Prix à venir" : money(p.price)) + '</span><span class="tax">' + (p.soon ? "Précommandes le 14 février 2027" : "TVA incluse, hors livraison") + "</span></div>" +
       '<p class="pdp-desc">' + p.short + "</p>" +
       (p.sizes.length > 1
         ? '<div class="option-block"><span class="option-label">Taille</span><div class="chips" role="group" aria-label="Taille">' +
@@ -602,30 +632,34 @@
             return '<button class="chip" type="button" data-size="' + s + '" aria-pressed="' + (i === 0) + '">' + s + "</button>";
           }).join("") + "</div></div>"
         : "") +
-      '<div class="stock-line"><span class="stock-dot ' + (p.badge === "Précommande" ? "stock-dot--pre" : "") + '"></span>' + p.stock + "</div>" +
-      '<div class="buy-row">' +
-      '<div class="qty qty--lg">' +
-      '<button type="button" id="qty-minus" aria-label="Réduire la quantité">−</button>' +
-      '<span id="pdp-qty" aria-live="polite">1</span>' +
-      '<button type="button" id="qty-plus" aria-label="Augmenter la quantité">+</button>' +
-      "</div>" +
-      '<button class="btn btn--primary" type="button" id="add-main">Ajouter au panier</button>' +
-      "</div>" +
+      '<div class="stock-line"><span class="stock-dot ' + (p.soon ? "stock-dot--soon" : p.badge === "Précommande" ? "stock-dot--pre" : "") + '"></span>' + p.stock + "</div>" +
+      (p.soon
+        ? '<div class="buy-row"><button class="btn btn--primary btn--block" type="button" disabled>Bientôt disponible</button></div>'
+        : '<div class="buy-row">' +
+          '<div class="qty qty--lg">' +
+          '<button type="button" id="qty-minus" aria-label="Réduire la quantité">−</button>' +
+          '<span id="pdp-qty" aria-live="polite">1</span>' +
+          '<button type="button" id="qty-plus" aria-label="Augmenter la quantité">+</button>' +
+          "</div>" +
+          '<button class="btn btn--primary" type="button" id="add-main">Ajouter au panier</button>' +
+          "</div>") +
       '<div class="accordion">' +
       "<details open><summary>Matière et impression</summary><p>" + p.details.matiere + "</p></details>" +
       "<details><summary>Dimensions</summary><p>" + p.details.taille + "</p></details>" +
       "<details><summary>Livraison et retours</summary><p>" + p.details.livraison + " Retours acceptés sous 14 jours après réception.</p></details>" +
-      "<details><summary>Précommande</summary><p>Une précommande est débitée immédiatement et reste annulable jusqu’à l’expédition. Un email confirme la date de sortie.</p></details>" +
+      "<details><summary>Précommande</summary><p>" + (p.details.preorder || "Une précommande est débitée immédiatement et reste annulable jusqu’à l’expédition. Un email confirme la date de sortie.") + "</p></details>" +
       "</div>" +
       "</div>";
 
     var qty = 1;
     var size = p.sizes[0];
     var qtyEl = document.getElementById("pdp-qty");
-    document.getElementById("qty-minus").addEventListener("click", function () {
+    var qtyMinus = document.getElementById("qty-minus");
+    var qtyPlus = document.getElementById("qty-plus");
+    if (qtyMinus) qtyMinus.addEventListener("click", function () {
       qty = Math.max(1, qty - 1); qtyEl.textContent = qty;
     });
-    document.getElementById("qty-plus").addEventListener("click", function () {
+    if (qtyPlus) qtyPlus.addEventListener("click", function () {
       qty = Math.min(10, qty + 1); qtyEl.textContent = qty;
     });
     document.querySelectorAll("[data-size]").forEach(function (btn) {
@@ -636,7 +670,8 @@
         });
       });
     });
-    document.getElementById("add-main").addEventListener("click", function () {
+    var addMain = document.getElementById("add-main");
+    if (addMain) addMain.addEventListener("click", function () {
       addToCart(p.slug, size, qty);
     });
 

@@ -620,6 +620,7 @@ svg.spark-svg { overflow: visible; }
 .badge--stock { background: var(--green); }
 .badge--last { background: var(--orange); }
 .badge--new { background: var(--cyan); }
+.badge--soon { background: var(--violet-2); }
 
 .card-body {
   display: flex;
@@ -686,6 +687,7 @@ svg.spark-svg { overflow: visible; }
 }
 .btn-add:hover { background: var(--rose); transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
 .btn-add:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.btn-add:disabled { opacity: 0.55; cursor: not-allowed; transform: none; box-shadow: var(--shadow-sm); }
 
 /* ---------- Collections ---------- */
 
@@ -1016,6 +1018,7 @@ dialog.sheet .cart-close:focus-visible {
 }
 .gallery-thumbs button[aria-pressed="true"] { background: var(--yellow); }
 .gallery-thumbs svg { width: 100%; height: 100%; }
+.gallery-thumbs img { width: 100%; height: 100%; object-fit: contain; }
 
 .pdp-info h1 { font-size: clamp(2rem, 4vw, 2.9rem); margin: 10px 0 12px; }
 .pdp-price { display: flex; align-items: baseline; gap: 12px; margin: 14px 0 18px; }
@@ -1059,6 +1062,7 @@ dialog.sheet .cart-close:focus-visible {
 }
 .stock-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); border: 1.5px solid var(--ink); }
 .stock-dot--pre { background: var(--yellow); }
+.stock-dot--soon { background: var(--violet); }
 
 .buy-row { display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap; }
 .buy-row .btn { flex: 1 1 220px; }
