@@ -595,12 +595,14 @@ html:not([lang="fr"]) .shop-hero { display: none; }
   .studio-mascot { width: 64px; right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); }
   .mascot-avatar { width: 64px; height: 64px; border-radius: 20px; }
   .mascot-avatar img { border-radius: 17px; }
-  .mascot-bubble { bottom: 120px; width: min(270px, calc(100vw - 24px)); }
+  .mascot-bubble { bottom: 120px; width: min(240px, calc(100vw - 96px)); max-height: min(260px, 45vh); }
   .mascot-voice { min-height: 44px; font-size: 0.68rem; }
   .mascot-reduce { width: 44px; height: 44px; left: -30px; top: -18px; }
   .mascot-ping { width: 24px; height: 24px; font-size: 0.8rem; line-height: 24px; }
   .mascot-dismiss { width: 44px; height: 44px; }
   .mascot-bubble { padding-right: 3rem; }
+  .hero-worlds a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0.45rem 0.75rem; }
+  .site-footer a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 
 .project-cover {
