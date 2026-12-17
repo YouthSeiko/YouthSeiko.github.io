@@ -38,11 +38,22 @@ class SeoTests(unittest.TestCase):
    file=ROOT/urlsplit(url).path.lstrip('/')/'index.html';p=Page(file)
    for tag,a in p.tags:
     if a.get('target')=='_blank':self.assertTrue({'noopener','noreferrer'}<=set(a.get('rel','').split()))
-    for attr in ['src','href','poster','data-poster']:
-     value=a.get(attr,'')
+    values=[a.get(attr,'') for attr in ['src','href','poster','data-poster']]
+    values+=[part.strip().split()[0] for part in a.get('srcset','').split(',') if part.strip()]
+    for value in values:
      if not value or value.startswith(('#','https:','http:','mailto:','data:')):continue
      path=unquote(urlsplit(value).path);target=ROOT/path.lstrip('/') if path.startswith('/') else file.parent/path
-     self.assertTrue(target.exists(),f'{file}: {attr}={value}')
+     self.assertTrue(target.exists(),f'{file}: {value}')
+ def test_responsive_images_use_root_absolute_sources_on_localized_homepages(self):
+  for lang in ['fr','en','ja']:
+   text=(ROOT/lang/'index.html').read_text(encoding='utf-8')
+   srcsets=re.findall(r'<img[^>]*\ssrcset="([^"]+)"',text)
+   self.assertTrue(srcsets,lang)
+   for srcset in srcsets:
+    for candidate in srcset.split(','):
+     url=candidate.strip().split()[0]
+     self.assertTrue(url.startswith('/assets/'),f'{lang}: {url}')
+     self.assertTrue((ROOT/url.lstrip('/')).exists(),f'{lang}: {url}')
  def test_structured_data_is_accurate_without_invented_ratings(self):
   for lang in ['fr','en','ja']:
    p=Page(ROOT/lang/'jeux/les-ex-de-lau-dela/index.html');game=next(g for g in p.schemas if g['@type']=='VideoGame')

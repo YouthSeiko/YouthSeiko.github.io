@@ -49,9 +49,10 @@ def absolute(root):
  for n in root.walk():
   for k,v in list(n.attrs.items()):
    if not isinstance(v,str):continue
-   if v.startswith('assets/'):n.attrs[k]='/'+v
-   elif k=='srcset':n.attrs[k]=re.sub(r'(^|,\s*)assets/',r'\1/assets/',v)
+   # srcset itself starts with "assets/": rewrite every candidate, not just the first.
+   if k=='srcset':n.attrs[k]=re.sub(r'(^|,\s*)assets/',r'\1/assets/',v)
    elif k=='style':n.attrs[k]=v.replace('url(assets/','url(/assets/').replace("url('assets/","url('/assets/")
+   elif v.startswith('assets/'):n.attrs[k]='/'+v
   if n.attrs.get('target')=='_blank':n.attrs['rel']='noopener noreferrer'
 def localize(root,lang,blocked=False):
  blocked=blocked or root.tag in ('script','style','noscript') or 'data-no-i18n' in root.attrs
