@@ -2923,5 +2923,25 @@
     "Voix : ON — couper la voix de Yuki",
     "Voice: ON — turn off Yuki’s voice",
     "音声：ON — ユキの音声をオフにする"
+  ],
+  [
+    "Une démo disponible · Deux prototypes en test",
+    "One demo available · Two prototypes in testing",
+    "体験版1本 · テスト中のプロトタイプ2本"
+  ],
+  [
+    "Prototype en test · Android",
+    "Prototype in testing · Android",
+    "プロトタイプをテスト中 · Android"
+  ],
+  [
+    "Démo ACTE 1 disponible · PC Windows",
+    "ACT 1 demo available · Windows PC",
+    "第1幕デモ公開中 · Windows PC"
+  ],
+  [
+    "Prototype jouable · PC Windows",
+    "Playable prototype · Windows PC",
+    "プレイアブルプロトタイプ · Windows PC"
   ]
 ]
