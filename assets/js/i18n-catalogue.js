@@ -2227,5 +2227,89 @@ window.YOUTHSEIKO_I18N = {
   "Porte-clé Milky-Candy en forme de sachet de bonbons avec sakura": [
     "Milky-Candy keychain shaped like a candy bag with sakura",
     "桜が入ったキャンディバッグ型のMilky-Candyキーホルダー"
+  ],
+  "Avec ou sans webcam": [
+    "With or without a webcam",
+    "カメラありでも、なしでも"
+  ],
+  "Choisis la tenue de Mimi et joue jusqu'à trois manches tirées au hasard. La première à deux victoires gagne. À 1-1, place à la belle.": [
+    "Choose Mimi’s outfit and play up to three randomly selected rounds. First to two wins takes the match. At 1–1, it’s time for the decider.",
+    "ミミの衣装を選び、ランダムに選ばれたラウンドで対決。最大3ラウンドで、先に2勝したほうが勝ち。1対1なら最終戦へ。"
+  ],
+  "En développement · PC Windows": [
+    "In development · Windows PC",
+    "開発中 · Windows PC"
+  ],
+  "En mode Webcam, la détection se fait sur ton appareil : aucune image n'est enregistrée ni envoyée. En Trust Mode, c'est toi qui signales ta défaite.": [
+    "Webcam mode processes detection on your device. No images are saved or sent. In Trust Mode, you decide when to call a loss.",
+    "カメラモードでは端末上で検出を行い、画像は保存・送信されません。Trust Modeでは、自分で負けを申告して遊べます。"
+  ],
+  "Explorer les modes": [
+    "Explore the modes",
+    "モードを探す"
+  ],
+  "Extras": [
+    "Extras",
+    "おまけ"
+  ],
+  "Histoire": [
+    "Story",
+    "ストーリー"
+  ],
+  "LOOK AT ME": [
+    "LOOK AT ME",
+    "LOOK AT ME"
+  ],
+  "La revanche, darling ?": [
+    "Rematch, darling?",
+    "もう一戦、ダーリン？"
+  ],
+  "Les petits secrets de Mimi": [
+    "Mimi’s little secrets",
+    "ミミの小さな秘密"
+  ],
+  "Mimi en kimono tient sa peluche dans la salle d'arcade.": [
+    "Mimi holds a plush toy in the arcade, wearing a kimono.",
+    "ゲームセンターで着物を着て、ぬいぐるみを持つミミ。"
+  ],
+  "Mimi ouvre les bras dans sa chambre rose, sur une carte souvenir.": [
+    "Mimi opens her arms in her pink bedroom on a souvenir card.",
+    "ピンク色の部屋で両手を広げるミミの思い出カード。"
+  ],
+  "Mimi présente son téléphone dans sa chambre.": [
+    "Mimi shows her phone in her bedroom.",
+    "部屋でスマートフォンを見せるミミ。"
+  ],
+  "Mimi s'approche, les pupilles en forme de cœur.": [
+    "Mimi leans closer, her pupils shaped like hearts.",
+    "ハート形の瞳で近づくミミ。"
+  ],
+  "Mimi tend un petit sachet rose dans la salle d'arcade.": [
+    "Mimi holds out a small pink packet in the arcade.",
+    "ゲームセンターでピンク色の小袋を差し出すミミ。"
+  ],
+  "Mode libre prévu : essaie les tenues de Mimi, découvre ses poses et ses répliques, et réécoute les musiques du jeu. Sans chrono ni caméra.": [
+    "Planned free-play mode: try on Mimi’s outfits, discover her poses and voice lines, and listen to the soundtrack. No timer or camera.",
+    "実装予定のフリーモード。ミミの衣装やポーズ、ボイスを楽しみ、ゲームの音楽を聴けます。タイマーもカメラも不要です。"
+  ],
+  "Ouvre son cadeau, lis sa lettre et découvre ce qu'elle cache dans le menu Les objets de Mimi. Les photos ci-dessus montrent les cartes souvenir de l'aperçu Windows.": [
+    "Open her gift, read her letter and see what she’s hiding in Mimi’s Objects. The images here show souvenir cards from the Windows preview.",
+    "プレゼントを開け、手紙を読んで、「ミミの持ち物」に隠されたものを探そう。掲載画像はWindows試作版の思い出カードです。"
+  ],
+  "Sept chapitres, trois manches par chapitre et six entractes narratifs. Entre deux duels, parle à Mimi et découvre ce qu'elle attend vraiment de ce rendez-vous. L'histoire continue même si tu perds.": [
+    "Seven chapters, three rounds per chapter, and six story interludes. Talk to Mimi between duels and find out what she really wants from this date. The story goes on even if you lose.",
+    "全7章、各章3ラウンド、幕間のストーリーは6編。対決の合間にミミと会話し、彼女がこのデートに何を求めているのかを知っていこう。負けても物語は続きます。"
+  ],
+  "Un duel de regard, un rendez-vous qui déraille et une fille-chat qui a horreur de perdre. Tiens son regard pendant qu'elle s'amuse à détourner le tien.": [
+    "A staring contest, a date that takes a turn, and a catgirl who hates to lose. Hold her gaze while she tries to pull yours away.",
+    "にらめっこから始まる、ちょっとおかしなデート。負けず嫌いな猫耳の女の子、ミミの視線を受け止めよう。"
+  ],
+  "Un rendez-vous avec Mimi": [
+    "A date with Mimi",
+    "ミミとのデート"
+  ],
+  "Webcam facultative": [
+    "Optional webcam",
+    "カメラ任意"
   ]
 };

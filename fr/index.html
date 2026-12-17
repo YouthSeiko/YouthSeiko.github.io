@@ -34,6 +34,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/style.css?v=20261217-2">
+  <link rel="stylesheet" href="/assets/css/dont-blink-showcase.css?v=20261217-1">
   <link rel="stylesheet" href="/assets/css/secrets.css?v=20261027-2">
   <link rel="stylesheet" href="/assets/css/glitch.css?v=20261028-1">
   <link rel="stylesheet" href="/assets/css/i18n.css?v=20261114-1">
@@ -215,7 +216,7 @@
             <h3><span class="project-title-mark" aria-hidden="true">👁</span><span>DON'T BLINK, DARLING</span></h3>
             <p class="project-sub">Un petit duel. Toute ton attention.</p>
             <ul class="tags">
-              <li>Duel au regard</li><li>Caméra</li><li>Horreur psychologique</li><li>Romance</li>
+              <li>Duel au regard</li><li>Webcam facultative</li><li>Horreur psychologique</li><li>Romance</li>
             </ul>
             <p class="project-hook">Mimi ne veut pas gagner. Elle veut être la dernière chose que tu regardes.</p>
             <p class="project-meta">Prototype 0.13.2 <span aria-hidden="true">·</span> PC Windows</p>
@@ -601,28 +602,62 @@
   </dialog>
 
   <dialog class="modal project--dont-blink-darling" id="modal-dont-blink-darling" aria-labelledby="modal-dont-blink-darling-title">
-    <div class="modal-body">
+    <div class="modal-body dbd-showcase">
       <button class="modal-close" type="button" data-close aria-label="Fermer">✕</button>
-      <figure class="modal-cover">
-        <img src="/assets/media/dont-blink/duel-1200.webp" alt="Mimi et l&#x27;interface du duel au regard" width="1200" height="675" loading="lazy">
-      </figure>
-      <p class="modal-status">Prototype 0.13.2 · PC Windows</p>
+      <p class="modal-status">En développement · PC Windows</p>
       <h2 id="modal-dont-blink-darling-title"><span class="project-title-mark" aria-hidden="true">👁</span> DON'T BLINK, DARLING</h2>
       <p class="modal-sub">Un petit duel. Toute ton attention.</p>
+      <figure class="dbd-cover">
+        <img src="/assets/media/dont-blink/souvenirs/mimi-rendez-vous.webp" width="1280" height="720" alt="Mimi ouvre les bras dans sa chambre rose, sur une carte souvenir." fetchpriority="high" decoding="async">
+      </figure>
       <ul class="tags">
-        <li>Duel au regard</li><li>Caméra</li><li>Horreur psychologique</li><li>Romance</li>
+        <li>Duel au regard</li><li>Webcam facultative</li><li>Horreur psychologique</li><li>Romance</li>
       </ul>
       <p class="modal-hook">Mimi ne veut pas gagner. Elle veut être la dernière chose que tu regardes.</p>
-      <p>Un duel de regard contre une femme-chat adorable qui bascule dans l'horreur psychologique. Mimi ne veut pas gagner : elle veut être la dernière chose que tu regardes.</p>
-      <h3>👁 Le duel se joue à la caméra</h3>
-      <p>Garde les yeux ouverts et soutiens son regard. La webcam détecte localement les clignements et les détournements ; aucune image n'est enregistrée ni envoyée. Sans caméra, le Trust Mode permet de jouer avec la touche « J'ai perdu ».</p>
-      <h3>🐾 Mimi, adorable et inquiétante</h3>
-      <p>Une femme-chat taquine, joueuse, mauvaise perdante. Ses oreilles et sa queue trahissent ce que sa voix cache. Plus le duel avance, plus son attention devient possessive.</p>
-      <figure class="modal-shot">
-        <img src="/assets/media/dont-blink/kimono-1200.webp" alt="Mimi en kimono rose devant la fenêtre" width="1200" height="675" loading="lazy">
-      </figure>
-      <h3>💔 Une histoire d'attention</h3>
-      <p>Le prototype 0.13.2 contient quatre chapitres et douze manches, avec des entractes illustrés et des choix. La version complète visera sept manches, six entractes et deux fins. Aucune date de sortie annoncée.</p>
+      <p>Un duel de regard, un rendez-vous qui déraille et une fille-chat qui a horreur de perdre. Tiens son regard pendant qu'elle s'amuse à détourner le tien.</p>
+      <nav class="dbd-jump" aria-label="Explorer les modes">
+        <a href="#histoire">Histoire</a><a href="#arcade">Arcade</a><a href="#look-at-me">LOOK AT ME</a><a href="#extras">Extras</a>
+      </nav>
+      <section class="dbd-section" id="histoire">
+        <h3>Un rendez-vous avec Mimi</h3>
+        <p>Sept chapitres, trois manches par chapitre et six entractes narratifs. Entre deux duels, parle à Mimi et découvre ce qu'elle attend vraiment de ce rendez-vous. L'histoire continue même si tu perds.</p>
+        <div class="dbd-pair">
+          <figure>
+            <img src="/assets/media/dont-blink/souvenirs/mimi-only-me.webp" width="1280" height="720" alt="Mimi présente son téléphone dans sa chambre." loading="lazy" decoding="async">
+            <figcaption>Mimi présente son téléphone dans sa chambre.</figcaption>
+          </figure>
+          <figure>
+            <img src="/assets/media/dont-blink/souvenirs/mimi-devotion.webp" width="1280" height="720" alt="Mimi s&#x27;approche, les pupilles en forme de cœur." loading="lazy" decoding="async">
+            <figcaption>Mimi s'approche, les pupilles en forme de cœur.</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="dbd-section" id="webcam-trust">
+        <h3>Avec ou sans webcam</h3>
+        <p>En mode Webcam, la détection se fait sur ton appareil : aucune image n'est enregistrée ni envoyée. En Trust Mode, c'est toi qui signales ta défaite.</p>
+      </section>
+      <section class="dbd-section" id="arcade">
+        <h3>La revanche, darling ?</h3>
+        <p>Choisis la tenue de Mimi et joue jusqu'à trois manches tirées au hasard. La première à deux victoires gagne. À 1-1, place à la belle.</p>
+        <div class="dbd-pair">
+          <figure>
+            <img src="/assets/media/dont-blink/souvenirs/mimi-arcade-kimono.webp" width="1280" height="720" alt="Mimi en kimono tient sa peluche dans la salle d&#x27;arcade." loading="lazy" decoding="async">
+            <figcaption>Mimi en kimono tient sa peluche dans la salle d'arcade.</figcaption>
+          </figure>
+          <figure>
+            <img src="/assets/media/dont-blink/souvenirs/mimi-arcade-surprise.webp" width="1280" height="720" alt="Mimi tend un petit sachet rose dans la salle d&#x27;arcade." loading="lazy" decoding="async">
+            <figcaption>Mimi tend un petit sachet rose dans la salle d'arcade.</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="dbd-section" id="look-at-me">
+        <h3>LOOK AT ME</h3>
+        <p>Mode libre prévu : essaie les tenues de Mimi, découvre ses poses et ses répliques, et réécoute les musiques du jeu. Sans chrono ni caméra.</p>
+      </section>
+      <section class="dbd-section" id="extras">
+        <h3>Les petits secrets de Mimi</h3>
+        <p>Ouvre son cadeau, lis sa lettre et découvre ce qu'elle cache dans le menu Les objets de Mimi. Les photos ci-dessus montrent les cartes souvenir de l'aperçu Windows.</p>
+      </section>
       <h3>🛍️ Goodies — Porte-clé Milky-Candy</h3>
       <figure class="modal-shot modal-shot--goodies">
         <img src="/fr/boutique/assets/img/keychain-milky-candy-1200.webp" alt="Porte-clé Milky-Candy en forme de sachet de bonbons avec sakura" width="1200" height="1499" loading="lazy">
@@ -782,7 +817,7 @@
   <script src="/assets/js/secrets.js?v=20261027-3" defer></script>
   <script src="/assets/js/acte1-release.js?v=20261112-1" defer></script>
   <script src="/assets/js/yuki-launch.js?v=20261029-1" defer></script>
-  <script src="/assets/js/i18n-catalogue.js?v=20261217-1" defer></script>
+  <script src="/assets/js/i18n-catalogue.js?v=20261217-2" defer></script>
   <script src="/assets/js/i18n.js?v=20261114-1" defer></script>
 <script src="/assets/js/community-config.js" defer></script><script src="/assets/js/community-nav.js?v=20261116-1" defer></script></body>
 </html>

@@ -34,6 +34,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/style.css?v=20261217-2">
+  <link rel="stylesheet" href="/assets/css/dont-blink-showcase.css?v=20261217-1">
   <link rel="stylesheet" href="/assets/css/secrets.css?v=20261027-2">
   <link rel="stylesheet" href="/assets/css/glitch.css?v=20261028-1">
   <link rel="stylesheet" href="/assets/css/i18n.css?v=20261114-1">
@@ -215,7 +216,7 @@
             <h3><span class="project-title-mark" aria-hidden="true">👁</span><span>DON'T BLINK, DARLING</span></h3>
             <p class="project-sub">小さな決闘。あなたの注意のすべてを。</p>
             <ul class="tags">
-              <li>にらめっこ対決</li><li>カメラ</li><li>サイコホラー</li><li>恋愛</li>
+              <li>にらめっこ対決</li><li>カメラ任意</li><li>サイコホラー</li><li>恋愛</li>
             </ul>
             <p class="project-hook">ミミは勝ちたいのではない。あなたが最後に見るものになりたいのだ。</p>
             <p class="project-meta">プロトタイプ0.13.2 <span aria-hidden="true">·</span> PC Windows</p>
@@ -601,28 +602,62 @@
   </dialog>
 
   <dialog class="modal project--dont-blink-darling" id="modal-dont-blink-darling" aria-labelledby="modal-dont-blink-darling-title">
-    <div class="modal-body">
+    <div class="modal-body dbd-showcase">
       <button class="modal-close" type="button" data-close aria-label="閉じる">✕</button>
-      <figure class="modal-cover">
-        <img src="/assets/media/dont-blink/duel-1200.webp" alt="ミミとにらめっこ対決のHUD" width="1200" height="675" loading="lazy">
-      </figure>
-      <p class="modal-status">プロトタイプ0.13.2 · PC Windows</p>
+      <p class="modal-status">開発中 · Windows PC</p>
       <h2 id="modal-dont-blink-darling-title"><span class="project-title-mark" aria-hidden="true">👁</span> DON'T BLINK, DARLING</h2>
       <p class="modal-sub">小さな決闘。あなたの注意のすべてを。</p>
+      <figure class="dbd-cover">
+        <img src="/assets/media/dont-blink/souvenirs/mimi-rendez-vous.webp" width="1280" height="720" alt="ピンク色の部屋で両手を広げるミミの思い出カード。" fetchpriority="high" decoding="async">
+      </figure>
       <ul class="tags">
-        <li>にらめっこ対決</li><li>カメラ</li><li>サイコホラー</li><li>恋愛</li>
+        <li>にらめっこ対決</li><li>カメラ任意</li><li>サイコホラー</li><li>恋愛</li>
       </ul>
       <p class="modal-hook">ミミは勝ちたいのではない。あなたが最後に見るものになりたいのだ。</p>
-      <p>可愛い猫娘とのにらめっこが、サイコホラーへと姿を変える。ミミは勝ちたいのではない。あなたが最後に見るものになりたいのだ。</p>
-      <h3>👁 対決はカメラで行われる</h3>
-      <p>目を開けて、彼女の視線を受け止めよう。ウェブカメラはまばたきや視線の逸れをローカルで検出し、画像は保存も送信もされません。カメラがない場合は、Trust Modeで「負けた」キーを使って遊べます。</p>
-      <h3>🐾 可愛くて不穏なミミ</h3>
-      <p>遊び好きでからかい上手、負けず嫌いな猫娘。耳としっぽは、声が隠しているものを裏切る。決闘が長引くほど、彼女の注意は執着へと変わっていく。</p>
-      <figure class="modal-shot">
-        <img src="/assets/media/dont-blink/kimono-1200.webp" alt="窓辺でピンクの着物を着たミミ" width="1200" height="675" loading="lazy">
-      </figure>
-      <h3>💔 注意をめぐる物語</h3>
-      <p>プロトタイプ0.13.2には4章・12ラウンド、イラスト付きの幕間と選択肢が収録されています。完全版では7ラウンド、6つの幕間、2つのエンディングを目指します。発売日は未定です。</p>
+      <p>にらめっこから始まる、ちょっとおかしなデート。負けず嫌いな猫耳の女の子、ミミの視線を受け止めよう。</p>
+      <nav class="dbd-jump" aria-label="モードを探す">
+        <a href="#histoire">ストーリー</a><a href="#arcade">アーケード</a><a href="#look-at-me">LOOK AT ME</a><a href="#extras">おまけ</a>
+      </nav>
+      <section class="dbd-section" id="histoire">
+        <h3>ミミとのデート</h3>
+        <p>全7章、各章3ラウンド、幕間のストーリーは6編。対決の合間にミミと会話し、彼女がこのデートに何を求めているのかを知っていこう。負けても物語は続きます。</p>
+        <div class="dbd-pair">
+          <figure>
+            <img src="/assets/media/dont-blink/souvenirs/mimi-only-me.webp" width="1280" height="720" alt="部屋でスマートフォンを見せるミミ。" loading="lazy" decoding="async">
+            <figcaption>部屋でスマートフォンを見せるミミ。</figcaption>
+          </figure>
+          <figure>
+            <img src="/assets/media/dont-blink/souvenirs/mimi-devotion.webp" width="1280" height="720" alt="ハート形の瞳で近づくミミ。" loading="lazy" decoding="async">
+            <figcaption>ハート形の瞳で近づくミミ。</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="dbd-section" id="webcam-trust">
+        <h3>カメラありでも、なしでも</h3>
+        <p>カメラモードでは端末上で検出を行い、画像は保存・送信されません。Trust Modeでは、自分で負けを申告して遊べます。</p>
+      </section>
+      <section class="dbd-section" id="arcade">
+        <h3>もう一戦、ダーリン？</h3>
+        <p>ミミの衣装を選び、ランダムに選ばれたラウンドで対決。最大3ラウンドで、先に2勝したほうが勝ち。1対1なら最終戦へ。</p>
+        <div class="dbd-pair">
+          <figure>
+            <img src="/assets/media/dont-blink/souvenirs/mimi-arcade-kimono.webp" width="1280" height="720" alt="ゲームセンターで着物を着て、ぬいぐるみを持つミミ。" loading="lazy" decoding="async">
+            <figcaption>ゲームセンターで着物を着て、ぬいぐるみを持つミミ。</figcaption>
+          </figure>
+          <figure>
+            <img src="/assets/media/dont-blink/souvenirs/mimi-arcade-surprise.webp" width="1280" height="720" alt="ゲームセンターでピンク色の小袋を差し出すミミ。" loading="lazy" decoding="async">
+            <figcaption>ゲームセンターでピンク色の小袋を差し出すミミ。</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="dbd-section" id="look-at-me">
+        <h3>LOOK AT ME</h3>
+        <p>実装予定のフリーモード。ミミの衣装やポーズ、ボイスを楽しみ、ゲームの音楽を聴けます。タイマーもカメラも不要です。</p>
+      </section>
+      <section class="dbd-section" id="extras">
+        <h3>ミミの小さな秘密</h3>
+        <p>プレゼントを開け、手紙を読んで、「ミミの持ち物」に隠されたものを探そう。掲載画像はWindows試作版の思い出カードです。</p>
+      </section>
       <h3>🛍️ グッズ — Milky-Candy キーホルダー</h3>
       <figure class="modal-shot modal-shot--goodies">
         <img src="/fr/boutique/assets/img/keychain-milky-candy-1200.webp" alt="桜が入ったキャンディバッグ型のMilky-Candyキーホルダー" width="1200" height="1499" loading="lazy">
@@ -782,7 +817,7 @@
   <script src="/assets/js/secrets.js?v=20261027-3" defer></script>
   <script src="/assets/js/acte1-release.js?v=20261112-1" defer></script>
   <script src="/assets/js/yuki-launch.js?v=20261029-1" defer></script>
-  <script src="/assets/js/i18n-catalogue.js?v=20261217-1" defer></script>
+  <script src="/assets/js/i18n-catalogue.js?v=20261217-2" defer></script>
   <script src="/assets/js/i18n.js?v=20261114-1" defer></script>
 <script src="/assets/js/community-config.js" defer></script><script src="/assets/js/community-nav.js?v=20261116-1" defer></script></body>
 </html>
